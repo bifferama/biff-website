@@ -1,0 +1,42 @@
+---
+import type { PressPhoto } from "../data/photos";
+import { placeholderLead, placeholders } from "../data/placeholders";
+import { safeHttp } from "../data/releases";
+
+interface Props {
+  photo: PressPhoto;
+  eager?: boolean;
+  framed?: boolean;
+}
+const { photo, eager = false, framed = true } = Astro.props;
+const download = safeHttp(photo.downloadUrl);
+---
+
+<figure class="photo">
+  <img
+    class:list={[{ "banner-photo": framed }]}
+    src={photo.src}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : undefined}
+  />
+  <figcaption class="placeholder">
+    <p>
+      <strong>{placeholderLead}.</strong>{" "}
+      {photo.title}. {placeholders.photo}
+      {photo.credit ? ` Credit: ${photo.credit}.` : ""}
+    </p>
+    {
+      download ? (
+        <p>
+          <a href={download}>Download high-resolution photo</a>
+        </p>
+      ) : (
+        <p>High-resolution download is not available yet.</p>
+      )
+    }
+  </figcaption>
+</figure>

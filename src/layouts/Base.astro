@@ -1,0 +1,94 @@
+---
+import "@fontsource/lilita-one/latin-400.css";
+import "@fontsource/montserrat/latin-400.css";
+import "@fontsource/montserrat/latin-600.css";
+import "@fontsource/montserrat/latin-700.css";
+import "@fontsource/montserrat/latin-800.css";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { artistName, pageUrl, socials } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  pathname?: string;
+  noindex?: boolean;
+  home?: boolean;
+}
+
+const {
+  title,
+  description,
+  pathname = Astro.url.pathname,
+  noindex = false,
+  home = false,
+} = Astro.props;
+
+const canonical = pageUrl(pathname, Astro.site);
+const image = pageUrl("/og/biff.png", Astro.site);
+const homeUrl = pageUrl("/", Astro.site);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: artistName,
+  jobTitle: "Singer-songwriter and keyboard player",
+  description,
+  url: homeUrl,
+  homeLocation: {
+    "@type": "Place",
+    name: "Nashville, TN",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Nashville",
+      addressRegion: "TN",
+      addressCountry: "US",
+    },
+  },
+  sameAs: socials.map((social) => social.href),
+};
+const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <meta name="theme-color" content="#020751" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={artistName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="B!FF, pop, soul, and R&B from Nashville" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="B!FF, pop, soul, and R&B from Nashville" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="apple-mobile-web-app-title" content={artistName} />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header home={home} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site.ts";
+    </script>
+  </body>
+</html>

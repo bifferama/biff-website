@@ -1,0 +1,39 @@
+---
+import PhotoFigure from "../components/PhotoFigure.astro";
+import Base from "../layouts/Base.astro";
+import { aboutParagraphs, signature } from "../data/bios";
+import { influences, soundLine } from "../data/influences";
+import { photoById } from "../data/photos";
+import { pages } from "../data/site";
+
+const about = photoById("about-red-lace");
+---
+
+<Base title={pages.about.title} description={pages.about.description} pathname="/about">
+  <section class="band band-about">
+    <div class="wrap">
+      <div class="center">
+        <h1 class="display plate">Who is B!FF?</h1>
+      </div>
+      <div class="about-grid">
+        <PhotoFigure photo={about} />
+        <div class="panel">
+          {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="signature">{signature}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band band-music" aria-labelledby="sound-heading">
+    <div class="wrap">
+      <h2 id="sound-heading" class="display plate">Sound and influences</h2>
+      <div class="panel">
+        <p>{soundLine}</p>
+        <ul class="pills">
+          {influences.map((name) => <li>{name}</li>)}
+        </ul>
+        <p><a href="/epk">Read the electronic press kit</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

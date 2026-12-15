@@ -1,0 +1,21 @@
+---
+import ReleaseDetail from "../components/ReleaseDetail.astro";
+import Base from "../layouts/Base.astro";
+import { pages } from "../data/site";
+import { releases } from "../data/releases";
+import { placeholders } from "../data/placeholders";
+import Placeholder from "../components/Placeholder.astro";
+---
+
+<Base title={pages.music.title} description={pages.music.description} pathname="/music">
+  <section class="band band-music">
+    <div class="wrap center">
+      <h1 class="display plate">Music</h1>
+      <p class="kicker plate">Listen now</p>
+    </div>
+    <div class="wrap">
+      {releases.map((release) => <ReleaseDetail release={release} />)}
+      <Placeholder detail={placeholders.qr} />
+    </div>
+  </section>
+</Base>

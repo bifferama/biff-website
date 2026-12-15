@@ -1,0 +1,97 @@
+---
+import "@fontsource/lilita-one/latin-400.css";
+import "@fontsource/montserrat/latin-400.css";
+import "@fontsource/montserrat/latin-700.css";
+import "@fontsource/montserrat/latin-800.css";
+import "../../styles/global.css";
+import "../../styles/print-epk.css";
+import { pitch, shortBio } from "../../data/bios";
+import { credits } from "../../data/credits";
+import { influences, soundLine } from "../../data/influences";
+import { releases } from "../../data/releases";
+import { riderConfirmed } from "../../data/rider";
+import { contentAsOf, publicSiteHost, socials } from "../../data/site";
+
+const origin = publicSiteHost(Astro.site);
+const contactUrl = origin ? `${origin}/contact` : "/contact";
+const epkUrl = origin ? `${origin}/epk` : "/epk";
+const canonical = origin ? `${origin}/epk/print` : "/epk/print";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EPK one-sheet | B!FF</title>
+    <meta name="description" content="One-page press sheet for B!FF. Print or save as PDF." />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="sheet-body">
+    <div class="sheet-toolbar no-print">
+      <a class="button" href="/epk">Full press kit</a>
+      <a class="button" href="/epk/biff-epk.pdf">Download PDF</a>
+      <button class="button" type="button" data-print>Print or save as PDF</button>
+    </div>
+    <article class="sheet">
+      <header class="sheet-head">
+        <p class="wordmark">B!FF</p>
+        <p class="sheet-kicker">Electronic press kit · {contentAsOf}</p>
+        <p class="sheet-pitch">{pitch}</p>
+      </header>
+      <p class="sheet-bio">{shortBio}</p>
+      <div class="sheet-cols">
+        <section>
+          <h2>Music</h2>
+          <ul>
+            {
+              releases.map((release) => (
+                <li>
+                  {release.title} · {release.dateLabel} · {release.type}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="sheet-bio">Streaming links are not confirmed yet.</p>
+        </section>
+        <section>
+          <h2>Credits</h2>
+          <ul>
+            {credits.map((credit) => <li>{credit.title} ({credit.when})</li>)}
+          </ul>
+          <h2>Sound</h2>
+          <p class="sheet-bio">{soundLine} Influences: {influences.join(", ")}.</p>
+        </section>
+      </div>
+      <div class="sheet-cols">
+        <section>
+          <h2>What I’ll need to perform</h2>
+          <ul>
+            {riderConfirmed.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+        <section>
+          <h2>Booking</h2>
+          <ul>
+            {socials.map((social) => (
+              <li>
+                {social.label}: {social.href}
+              </li>
+            ))}
+            <li>Booking form: {contactUrl}</li>
+          </ul>
+        </section>
+      </div>
+      <p class="sheet-foot">
+        Not confirmed, and not printed here as fact: stats, press quotes, show dates, stage plot,
+        press-photo downloads, a public email, and a public phone number. Full press kit: {epkUrl}.
+        The long bio lives on that page.
+      </p>
+    </article>
+    <script>
+      import "../../scripts/site.ts";
+    </script>
+  </body>
+</html>
