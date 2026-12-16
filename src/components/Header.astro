@@ -1,0 +1,43 @@
+---
+import { artistName, nav } from "../data/site";
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+  <div class="header-bar">
+    {
+      home ? (
+        <h1 class="wordmark">
+          <a href="/">{artistName}</a>
+        </h1>
+      ) : (
+        <a class="wordmark" href="/">
+          {artistName}
+        </a>
+      )
+    }
+    <nav aria-label="Primary">
+      <ul id="site-nav" class="site-nav">
+        {
+          nav.map((item, index) => (
+            <li>
+              {index > 0 && (
+                <span class="dot" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

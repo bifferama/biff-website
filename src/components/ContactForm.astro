@@ -1,0 +1,67 @@
+---
+import { errorText, formThanks } from "../lib/form-messages";
+
+interface Props {
+  idPrefix: string;
+  next: string;
+  showReason?: boolean;
+  defaultReason?: string;
+}
+const { idPrefix, next, showReason = false, defaultReason = "general" } = Astro.props;
+const sent = Astro.url.searchParams.get("sent");
+const error = Astro.url.searchParams.get("error");
+const form = Astro.url.searchParams.get("form");
+const showOk = sent === "contact";
+const showError = form === "contact" && Boolean(error);
+---
+
+<form
+  id="contact-form"
+  class="stack-form"
+  action="/api/contact"
+  method="post"
+  data-enhance
+  data-form="contact"
+>
+  <div class="hp" aria-hidden="true">
+    <label for={`${idPrefix}-fax`}>Fax</label>
+    <input id={`${idPrefix}-fax`} name="fax" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="next" value={next} />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  {
+    showReason ? (
+      <label class="field">
+        <span>Reason:</span>
+        <select name="reason">
+          <option value="booking" selected={defaultReason === "booking"}>
+            Booking
+          </option>
+          <option value="press" selected={defaultReason === "press"}>
+            Press
+          </option>
+          <option value="general" selected={defaultReason === "general"}>
+            General
+          </option>
+        </select>
+      </label>
+    ) : (
+      <input type="hidden" name="reason" value={defaultReason} />
+    )
+  }
+  <label class="field" for={`${idPrefix}-name`}>
+    <span>Name:</span>
+    <input id={`${idPrefix}-name`} name="name" type="text" autocomplete="name" required maxlength="120" />
+  </label>
+  <label class="field" for={`${idPrefix}-email`}>
+    <span>Email:</span>
+    <input id={`${idPrefix}-email`} name="email" type="email" autocomplete="email" required maxlength="254" />
+  </label>
+  <label class="field" for={`${idPrefix}-message`}>
+    <span>Message:</span>
+    <textarea id={`${idPrefix}-message`} name="message" required maxlength="5000"></textarea>
+  </label>
+  <div data-status tabindex="-1" role="status">{showOk ? <p>{formThanks.contact}</p> : null}</div>
+  <div data-alert tabindex="-1" role="alert">{showError ? <p>{errorText(error)}</p> : null}</div>
+  <button class="button" type="submit">Submit</button>
+</form>

@@ -1,0 +1,49 @@
+---
+import { Picture } from "astro:assets";
+import { downloadPath, type PressPhoto } from "../data/photos";
+
+interface Props {
+  photo: PressPhoto;
+  eager?: boolean;
+  variant?: "frame" | "hero";
+  sizes?: string;
+  widths?: number[];
+  downloadable?: boolean;
+}
+const {
+  photo,
+  eager = false,
+  variant = "frame",
+  sizes = "(min-width: 900px) 420px, 86vw",
+  widths = [480, 800, 1100],
+  downloadable = false,
+} = Astro.props;
+---
+
+<figure class:list={["photo", variant === "hero" && "photo-hero"]}>
+  <Picture
+    src={photo.image}
+    alt={photo.alt}
+    formats={["avif", "webp"]}
+    fallbackFormat="jpg"
+    quality={68}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : undefined}
+    class={variant === "hero" ? "hero-photo" : "press-img"}
+    pictureAttributes={{ class: variant === "hero" ? "hero-frame" : "press-frame" }}
+  />
+  {
+    downloadable && (
+      <figcaption class="photo-caption">
+        <p>
+          <a href={downloadPath(photo)} download={photo.file}>
+            Download web-resolution JPEG
+          </a>
+        </p>
+      </figcaption>
+    )
+  }
+</figure>

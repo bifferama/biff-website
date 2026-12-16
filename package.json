@@ -1,0 +1,29 @@
+{
+  "name": "biff-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "node --experimental-strip-types --test src/data/pronouns.test.ts && node scripts/check-no-private-contact.mjs",
+    "export:signups": "node scripts/export-signups.mjs",
+    "export:messages": "node scripts/export-messages.mjs",
+    "og:image": "node scripts/generate-og.mjs",
+    "epk:pdf": "node scripts/generate-epk-pdf.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
+}

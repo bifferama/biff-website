@@ -1,0 +1,154 @@
+---
+import { getImage } from "astro:assets";
+import ContactForm from "../components/ContactForm.astro";
+import MailingListForm from "../components/MailingListForm.astro";
+import MusicStage from "../components/MusicStage.astro";
+import Placeholder from "../components/Placeholder.astro";
+import PressShot from "../components/PressShot.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Base from "../layouts/Base.astro";
+import { aboutParagraphs, contactLines, pitch, signature } from "../data/bios";
+import { photoById } from "../data/photos";
+import { placeholders } from "../data/placeholders";
+import { pages } from "../data/site";
+import { formatShowDate, upcomingShows } from "../data/shows";
+import { safeHttp } from "../data/releases";
+
+const hero = photoById("beret");
+const about = photoById("gnr");
+const redBand = photoById("leopard");
+const blueBand = photoById("crouch");
+const showsPhoto = photoById("jersey");
+const heroPreload = await getImage({
+  src: hero.image,
+  width: 960,
+  format: "avif",
+  quality: 68,
+});
+---
+
+<Base title={pages.home.title} description={pages.home.description} pathname="/" home>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroPreload.src}
+    type="image/avif"
+    fetchpriority="high"
+  />
+  <section class="hero" aria-label="B!FF">
+    <PressShot
+      photo={hero}
+      variant="hero"
+      eager
+      widths={[640, 960, 1400]}
+      sizes="100vw"
+    />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <div class="hero-connect">
+        <p class="kicker plate">Let’s connect!</p>
+        <SocialLinks />
+      </div>
+    </div>
+  </section>
+
+  <MusicStage>
+    <p class="actions" style="justify-content: center;">
+      <a class="button" href="/music">Release details</a>
+    </p>
+  </MusicStage>
+
+  <section class="band band-about" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <div class="center">
+        <h2 id="about-heading" class="display plate">Who is B!FF?</h2>
+      </div>
+      <div class="about-grid">
+        <PressShot photo={about} sizes="(min-width: 880px) 320px, 86vw" />
+        <div class="panel">
+          {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="signature">{signature}</p>
+          <p><a href="/about">More about B!FF</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-shows" id="shows" aria-labelledby="shows-heading">
+    <div class="wrap center">
+      <h2 id="shows-heading" class="display plate">Upcoming shows</h2>
+      <PressShot photo={showsPhoto} sizes="(min-width: 880px) 380px, 78vw" widths={[480, 800]} />
+      {
+        upcomingShows.length === 0 ? (
+          <>
+            <p class="kicker plate">Dates coming soon</p>
+            <Placeholder detail={placeholders.shows} />
+          </>
+        ) : (
+          <ul class="show-list">
+            {upcomingShows.map((show) => {
+              const href = safeHttp(show.url);
+              return (
+                <li>
+                  <p>
+                    <time datetime={show.date}>{formatShowDate(show.date)}</time>
+                  </p>
+                  <p>
+                    <strong>{show.venue}</strong> · {show.city}
+                  </p>
+                  {href ? (
+                    <p>
+                      <a href={href}>Tickets</a>
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+      <p class="actions" style="justify-content: center;">
+        <a class="button" href="/shows">Show page</a>
+        <a class="button" href="/contact">Book B!FF</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="band band-red photo-band" aria-label="Portrait on red">
+    <div class="wrap">
+      <PressShot photo={redBand} sizes="(min-width: 880px) 420px, 86vw" widths={[480, 800]} />
+    </div>
+  </section>
+
+  <section class="band band-black" aria-labelledby="epk-heading">
+    <div class="wrap center">
+      <h2 id="epk-heading" class="display">EPK</h2>
+      <p>{pitch}</p>
+      <p class="actions" style="justify-content: center;">
+        <a class="button" href="/epk">Open the press kit</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="band band-blue photo-band" aria-label="Portrait on blue">
+    <div class="wrap">
+      <PressShot photo={blueBand} sizes="(min-width: 880px) 420px, 86vw" widths={[480, 800]} />
+    </div>
+  </section>
+
+  <section class="band band-black" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-heading" class="display">Contact</h2>
+        {contactLines.map((line) => <p>{line}</p>)}
+        <p class="kicker">Let’s stay connected!</p>
+        <SocialLinks showHandle />
+        <Placeholder detail={placeholders.moreSocials} />
+        <h3 class="display display-sm">Join the list</h3>
+        <MailingListForm idPrefix="home-list" next="/" source="home" />
+      </div>
+      <ContactForm idPrefix="home-contact" next="/" defaultReason="general" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { placeholderLead } from "../data/placeholders";
+
+interface Props {
+  detail: string;
+}
+const { detail } = Astro.props;
+---
+
+<div class="placeholder" role="note">
+  <p><strong>{placeholderLead}.</strong>{" "}{detail}</p>
+</div>

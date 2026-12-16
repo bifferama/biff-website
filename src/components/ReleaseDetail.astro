@@ -1,0 +1,70 @@
+---
+import { Picture } from "astro:assets";
+import { placeholderLead, placeholders } from "../data/placeholders";
+import { linkLabels, safeEmbed, safeHttp, type Release, type ReleaseLinks } from "../data/releases";
+
+interface Props {
+  release: Release;
+  level?: "h2" | "h3";
+}
+const { release, level = "h2" } = Astro.props;
+const Heading = level;
+const keys = Object.keys(release.links) as (keyof ReleaseLinks)[];
+const links = keys.flatMap((key) => {
+  const href = safeHttp(release.links[key]);
+  return href ? [{ href, label: linkLabels[key] }] : [];
+});
+const missing = keys.filter((key) => !safeHttp(release.links[key])).map((key) => linkLabels[key]);
+const embed = safeEmbed(release.embedUrl);
+---
+
+<article class="release-block panel" id={release.slug}>
+  <Picture
+    src={release.cover}
+    alt={release.coverAlt}
+    formats={["avif", "webp"]}
+    fallbackFormat="jpg"
+    quality={70}
+    widths={[320, 480, 640]}
+    sizes="(min-width: 880px) 240px, 80vw"
+    loading="lazy"
+    decoding="async"
+    class="cover"
+  />
+  <div>
+    <Heading class="display display-sm">{release.title}</Heading>
+    <p class="kicker">{release.dateLabel} · {release.type}</p>
+    {
+      links.length > 0 && (
+        <ul class="plain-list">
+          {links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      missing.length > 0 && (
+        <div class="placeholder" role="note">
+          <p>
+            <strong>{placeholderLead}.</strong>
+            {placeholders.streaming} {missing.join(", ")} for {release.title}.
+          </p>
+        </div>
+      )
+    }
+    {
+      embed ? (
+        <iframe class="player" src={embed} title={`${release.title} player`} loading="lazy"></iframe>
+      ) : (
+        <div class="placeholder embed-slot" role="note">
+          <p>
+            <strong>{placeholderLead}.</strong> {placeholders.embed}
+          </p>
+        </div>
+      )
+    }
+  </div>
+</article>

@@ -1,0 +1,31 @@
+---
+import SocialLinks from "./SocialLinks.astro";
+import { artistName, nav } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <a class="wordmark" href="/">{artistName}</a>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <SocialLinks />
+    <p class="fine">
+      Photos by Dawson Bourdette.
+      <a href="/epk">Electronic press kit</a>
+      ·
+      <a href="/contact">Booking</a>
+    </p>
+    <p class="fine">© {year} {artistName}</p>
+  </div>
+</footer>

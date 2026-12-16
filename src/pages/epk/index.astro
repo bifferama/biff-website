@@ -1,0 +1,250 @@
+---
+import Placeholder from "../../components/Placeholder.astro";
+import PressShot from "../../components/PressShot.astro";
+import ReleaseDetail from "../../components/ReleaseDetail.astro";
+import SocialLinks from "../../components/SocialLinks.astro";
+import Base from "../../layouts/Base.astro";
+import { bookingIntro, longBio, pitch, shortBio } from "../../data/bios";
+import { credits } from "../../data/credits";
+import { influences, soundLine } from "../../data/influences";
+import { photoCredit, pressPhotos, pressZipPath } from "../../data/photos";
+import { placeholderLead, placeholders } from "../../data/placeholders";
+import { pressQuotes } from "../../data/quotes";
+import { releases, safeEmbed, safeHttp } from "../../data/releases";
+import { riderConfirmed, riderGaps } from "../../data/rider";
+import { contentAsOf, pages } from "../../data/site";
+import { stats } from "../../data/stats";
+import { videos } from "../../data/videos";
+
+const jumps = [
+  ["#pitch", "Pitch"],
+  ["#bio", "Bio"],
+  ["#photos", "Photos"],
+  ["#music", "Music"],
+  ["#videos", "Video"],
+  ["#stats", "Stats"],
+  ["#quotes", "Quotes"],
+  ["#credits", "Credits"],
+  ["#sound", "Sound"],
+  ["#rider", "Rider"],
+  ["#stage", "Stage plot"],
+  ["#booking", "Booking"],
+];
+---
+
+<Base title={pages.epk.title} description={pages.epk.description} pathname="/epk">
+  <nav class="jump" aria-label="Press kit sections">
+    {jumps.map(([href, label]) => <a href={href}>{label}</a>)}
+  </nav>
+
+  <section class="band band-about" id="pitch" aria-labelledby="pitch-heading">
+    <div class="wrap">
+      <p class="kicker plate">Electronic press kit</p>
+      <h1 id="pitch-heading" class="display plate">B!FF</h1>
+      <div class="panel">
+        <p>{pitch}</p>
+        <p>Nashville, TN · Pop, soul, and R&amp;B · Keys and vocals · Solo artist</p>
+      </div>
+      <h2 class="display display-sm plate">Short bio</h2>
+      <div class="panel">
+        <p>{shortBio}</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="/epk/biff-epk.pdf">Download one-page PDF</a>
+        <a class="button" href="/epk/print">Printable one-sheet</a>
+        <a class="button" href="/contact">Book B!FF</a>
+      </div>
+      <p class="panel">Content prepared {contentAsOf}. Anything in a dashed box is not confirmed and should not be quoted as fact.</p>
+    </div>
+  </section>
+
+  <section class="band band-black" id="bio" aria-labelledby="bio-heading">
+    <div class="wrap">
+      <h2 id="bio-heading" class="display">Long bio</h2>
+      <div class="panel">
+        {longBio.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-blue" id="photos" aria-labelledby="photos-heading">
+    <div class="wrap">
+      <h2 id="photos-heading" class="display plate">Press photos</h2>
+      <div class="panel">
+        <p>{photoCredit}.</p>
+        <p>
+          <a href={pressZipPath} download="biff-press-photos-web.zip">Download all (web-resolution ZIP)</a>
+        </p>
+      </div>
+      <Placeholder detail={placeholders.fullRes} />
+      <div class="photo-grid gallery">
+        {pressPhotos.map((photo) => (
+          <PressShot photo={photo} downloadable sizes="(min-width: 1000px) 30vw, (min-width: 700px) 45vw, 90vw" widths={[400, 640, 900]} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-music" id="music" aria-labelledby="music-heading">
+    <div class="wrap">
+      <h2 id="music-heading" class="display plate">Featured tracks</h2>
+      {releases.map((release) => <ReleaseDetail release={release} level="h3" />)}
+      <Placeholder detail={placeholders.qr} />
+    </div>
+  </section>
+
+  <section class="band band-about" id="videos" aria-labelledby="videos-heading">
+    <div class="wrap">
+      <h2 id="videos-heading" class="display plate">Video and live</h2>
+      <div class="split">
+        <div>
+          {
+            videos.length === 0 ? (
+              <Placeholder detail={placeholders.videos} />
+            ) : (
+              videos.map((video) => {
+                const embed = safeEmbed(video.embedUrl);
+                const watch = safeHttp(video.watchUrl);
+                return (
+                  <article class="panel">
+                    <h3>{video.title}</h3>
+                    {embed ? <iframe class="player" src={embed} title={video.title} loading="lazy" /> : null}
+                    {watch ? (
+                      <p>
+                        <a href={watch}>Watch</a>
+                      </p>
+                    ) : null}
+                  </article>
+                );
+              })
+            )
+          }
+          <Placeholder detail={placeholders.lookingAhead} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-shows" id="stats" aria-labelledby="stats-heading">
+    <div class="wrap">
+      <h2 id="stats-heading" class="display plate">Stats</h2>
+      <ul class="stats">
+        {
+          stats.map((stat) => (
+            <li>
+              {stat.value ? (
+                <article class="panel stat">
+                  <strong>{stat.value}</strong>
+                  <p>{stat.label}</p>
+                  {stat.asOf ? <p>Checked {stat.asOf}.</p> : null}
+                </article>
+              ) : (
+                <div class="placeholder" role="note">
+                  <p>
+                    <strong>{placeholderLead}.</strong> {stat.label}. {stat.pendingNote}
+                  </p>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-black" id="quotes" aria-labelledby="quotes-heading">
+    <div class="wrap">
+      <h2 id="quotes-heading" class="display">Press quotes</h2>
+      {
+        pressQuotes.length === 0 ? (
+          <Placeholder detail={placeholders.quotes} />
+        ) : (
+          pressQuotes.map((item) => {
+            const href = safeHttp(item.url);
+            return (
+              <blockquote>
+                <p>{item.quote}</p>
+                <footer>
+                  {item.source}
+                  {item.date ? ` · ${item.date}` : ""}
+                  {href ? (
+                    <>
+                      {" "}
+                      · <a href={href}>Source</a>
+                    </>
+                  ) : null}
+                </footer>
+              </blockquote>
+            );
+          })
+        )
+      }
+    </div>
+  </section>
+
+  <section class="band band-red" id="credits" aria-labelledby="credits-heading">
+    <div class="wrap">
+      <h2 id="credits-heading" class="display plate">Credits</h2>
+      <div class="card-grid">
+        {
+          credits.map((credit) => (
+            <article class="panel">
+              <h3>{credit.title}</h3>
+              <p>{credit.detail}</p>
+              <p class="kicker">{credit.when}</p>
+            </article>
+          ))
+        }
+      </div>
+      <Placeholder detail="Permission to use the K-LOVE logo was not confirmed, so this page uses the name in text only." />
+    </div>
+  </section>
+
+  <section class="band band-music" id="sound" aria-labelledby="sound-heading">
+    <div class="wrap">
+      <h2 id="sound-heading" class="display plate">Sound and influences</h2>
+      <div class="panel">
+        <p>{soundLine}</p>
+        <ul class="pills">
+          {influences.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-shows" id="rider" aria-labelledby="rider-heading">
+    <div class="wrap">
+      <h2 id="rider-heading" class="display plate">Tech rider</h2>
+      <div class="panel">
+        <p>Confirmed from the existing press kit:</p>
+        <ul class="plain-list">
+          {riderConfirmed.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <Placeholder detail={`${placeholders.riderExtra} Still open: ${riderGaps.join("; ")}.`} />
+    </div>
+  </section>
+
+  <section class="band band-black" id="stage" aria-labelledby="stage-heading">
+    <div class="wrap">
+      <h2 id="stage-heading" class="display">Stage plot</h2>
+      <div class="placeholder stage-slot" role="note">
+        <p><strong>{placeholderLead}.</strong> {placeholders.stagePlot}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-about" id="booking" aria-labelledby="booking-heading">
+    <div class="wrap">
+      <h2 id="booking-heading" class="display plate">Booking</h2>
+      <div class="panel">
+        <p>{bookingIntro}</p>
+        <SocialLinks showHandle />
+        <p><a href="/contact">Open the booking form</a></p>
+      </div>
+      <Placeholder detail={placeholders.bookingEmail} />
+      <Placeholder detail={placeholders.bookingPhone} />
+      <Placeholder detail={placeholders.moreSocials} />
+    </div>
+  </section>
+</Base>

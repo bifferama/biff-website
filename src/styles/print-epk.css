@@ -1,0 +1,120 @@
+.sheet-body { margin: 0; background: #1464cf; }
+
+.sheet-toolbar {
+  width: min(8.5in, calc(100% - 1.5rem));
+  margin: 1rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sheet {
+  width: min(8.5in, 100%);
+  margin: 0 auto 2rem;
+  background: #fff;
+  color: #1a1a1a;
+  padding: 0.45in;
+  box-sizing: border-box;
+}
+
+.sheet-head {
+  background: #020751;
+  color: #fff;
+  margin: -0.45in -0.45in 0.28in;
+  padding: 0.32in 0.45in 0.28in;
+}
+
+.sheet-head .wordmark { font-size: 42px; margin: 0; }
+.sheet-head-grid {
+  display: grid;
+  grid-template-columns: 1.35in 1fr;
+  gap: 0.16in;
+  align-items: start;
+}
+.sheet-photo {
+  width: 1.35in;
+  height: auto;
+  display: block;
+  border: 2px solid #fff;
+}
+
+.sheet-kicker,
+.sheet-pitch,
+.sheet-bio,
+.sheet p,
+.sheet li { color: #1c1c1c; }
+
+.sheet-head .sheet-kicker,
+.sheet-head .sheet-pitch { color: #fff; }
+
+.sheet-kicker {
+  margin: 0.35rem 0 0;
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.sheet-pitch { margin: 0.45rem 0 0; font-size: 14px; font-weight: 700; line-height: 1.35; }
+
+.sheet-bio { margin: 0 0 0.35in; font-size: 12px; line-height: 1.45; }
+
+.sheet-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.28in;
+  margin-bottom: 0.22in;
+}
+
+@media (min-width: 720px) {
+  .sheet-cols { grid-template-columns: 1fr 1fr; }
+}
+
+.sheet h2 {
+  font-family: "Lilita One", sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #020751;
+  text-shadow: 2px 2px 0 #e07a74;
+  margin: 0 0 0.3rem;
+  font-weight: 400;
+}
+
+.sheet ul { margin: 0; padding-left: 1rem; }
+
+.sheet li { font-size: 11.5px; line-height: 1.35; margin: 0 0 0.2rem; overflow-wrap: anywhere; }
+
+.sheet a { color: #0b3f9e; }
+
+.sheet-foot {
+  font-size: 10.5px;
+  line-height: 1.4;
+  border-top: 2px solid #020751;
+  padding-top: 0.15in;
+  margin: 0;
+}
+
+@page { size: letter; margin: 0.42in; }
+
+@media (max-width: 719px) {
+  .sheet { padding: 0.8rem; }
+  .sheet-head { margin: 0 0 0.8rem; padding: 0.8rem; }
+}
+
+@media print {
+  .sheet-body { background: #fff; }
+  .no-print { display: none !important; }
+  .sheet-cols { grid-template-columns: 1fr 1fr; }
+  .sheet {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .sheet-head {
+    margin: 0 0 0.22in;
+    padding: 0.18in 0.2in;
+  }
+}

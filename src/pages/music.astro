@@ -1,0 +1,19 @@
+---
+import MusicStage from "../components/MusicStage.astro";
+import Placeholder from "../components/Placeholder.astro";
+import ReleaseDetail from "../components/ReleaseDetail.astro";
+import Base from "../layouts/Base.astro";
+import { placeholders } from "../data/placeholders";
+import { releases } from "../data/releases";
+import { pages } from "../data/site";
+---
+
+<Base title={pages.music.title} description={pages.music.description} pathname="/music">
+  <MusicStage level="h1" />
+  <section class="band band-music" aria-label="Release details">
+    <div class="wrap">
+      {releases.map((release) => <ReleaseDetail release={release} />)}
+      <Placeholder detail={placeholders.qr} />
+    </div>
+  </section>
+</Base>
