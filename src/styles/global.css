@@ -233,13 +233,26 @@ h1.wordmark { margin: 0; }
   overflow: hidden;
 }
 
-.hero-photo {
+.hero-photo,
+.hero .hero-frame,
+.hero .hero-frame img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
-  object-position: 68% 34%;
+  object-position: center 32%;
+  border: 0;
+}
+.hero .hero-frame { display: block; margin: 0; }
+.photo-hero { position: absolute; inset: 0; margin: 0; z-index: 0; }
+.photo-hero .hero-credit {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  margin: 0;
 }
 
 .hero-shade {
@@ -342,14 +355,26 @@ h1.wordmark { margin: 0; }
   gap: 1.5rem;
 }
 
-.photo img,
-.banner-photo {
+.press-frame { display: block; margin: 0; }
+.press-img {
   display: block;
-  width: min(100%, 420px);
-  margin-inline: auto;
+  width: 100%;
+  height: auto;
   border: 4px solid var(--white);
   background: var(--navy);
+  object-fit: cover;
 }
+.photo-caption { margin-top: 0.45rem; }
+.credit {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--white);
+  background: var(--navy);
+  display: inline-block;
+  padding: 0.3rem 0.55rem;
+}
+.credit-inline { font-weight: 800; }
 
 .photo { margin: 0; }
 
@@ -639,7 +664,11 @@ blockquote footer { font-weight: 800; margin-bottom: 0.8rem; }
   .releases { grid-template-columns: repeat(3, 1fr); align-items: start; }
   .stats { grid-template-columns: 1fr 1fr; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
+  .photo-grid.duo { grid-template-columns: 1fr 1fr; max-width: 860px; margin-inline: auto; }
   .card-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .photo-grid.gallery { grid-template-columns: 1fr 1fr 1fr; }
 }
 
 @media (min-width: 880px) {
@@ -649,7 +678,8 @@ blockquote footer { font-weight: 800; margin-bottom: 0.8rem; }
   .site-nav { padding: 0; justify-content: flex-end; }
   .jump { position: sticky; top: 5rem; }
   .hero { height: 78vh; max-height: none; min-height: 620px; }
-  .hero-photo { object-position: 58% 20%; }
+  .hero-photo,
+  .hero .hero-frame img { object-position: center 28%; }
   .hero-content { justify-items: end; text-align: right; }
   .about-grid,
   .contact-grid,

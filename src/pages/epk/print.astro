@@ -10,6 +10,7 @@ import { credits } from "../../data/credits";
 import { influences, soundLine } from "../../data/influences";
 import { releases } from "../../data/releases";
 import { riderConfirmed } from "../../data/rider";
+import { photoCredit } from "../../data/photos";
 import { contentAsOf, publicSiteHost, socials } from "../../data/site";
 
 const origin = publicSiteHost(Astro.site);
@@ -37,9 +38,21 @@ const canonical = origin ? `${origin}/epk/print` : "/epk/print";
     </div>
     <article class="sheet">
       <header class="sheet-head">
-        <p class="wordmark">B!FF</p>
-        <p class="sheet-kicker">Electronic press kit · {contentAsOf}</p>
-        <p class="sheet-pitch">{pitch}</p>
+        <div class="sheet-head-grid">
+          <img
+            class="sheet-photo"
+            src="/press/09-yellow-headphones-hair-flying.jpg"
+            width="927"
+            height="1390"
+            alt="B!FF laughing with eyes shut and hair flying, hands on green headphones, against a yellow backdrop."
+          />
+          <div>
+            <p class="wordmark">B!FF</p>
+            <p class="sheet-kicker">Electronic press kit · {contentAsOf}</p>
+            <p class="sheet-pitch">{pitch}</p>
+            <p class="sheet-kicker">{photoCredit}</p>
+          </div>
+        </div>
       </header>
       <p class="sheet-bio">{shortBio}</p>
       <div class="sheet-cols">
@@ -85,9 +98,9 @@ const canonical = origin ? `${origin}/epk/print` : "/epk/print";
         </section>
       </div>
       <p class="sheet-foot">
-        Not confirmed, and not printed here as fact: stats, press quotes, show dates, stage plot,
-        press-photo downloads, a public email, and a public phone number. Full press kit: {epkUrl}.
-        The long bio lives on that page.
+        {photoCredit}. The photo on this sheet is web resolution. Full-resolution originals are still to come.
+        Not confirmed, and not printed here as fact: stats, press quotes, show dates, stage plot, a public email, and a public phone number.
+        Full press kit: {epkUrl}. The long bio lives on that page.
       </p>
     </article>
     <script>

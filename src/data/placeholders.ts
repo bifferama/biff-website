@@ -2,8 +2,8 @@
 export const placeholderLead = "PLACEHOLDER: awaiting B!FF's confirmation";
 
 export const placeholders = {
-  photo:
-    "Low-resolution stand-in from the previous design. Not a press download. A high-resolution file and a photo credit are still needed.",
+  fullRes:
+    "Full-resolution originals are still to come. The downloads on this page are web resolution.",
   streaming: "Streaming links were not in the source designs.",
   embed: "An embed player was not in the source designs.",
   videos:

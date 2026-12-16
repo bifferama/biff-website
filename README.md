@@ -51,7 +51,7 @@ Edit the files in `src/data/`. A content change is a one-file edit, then a rebui
 | `src/data/credits.ts` | Band Jaren and K-LOVE lines |
 | `src/data/influences.ts` | Sound line and influence list |
 | `src/data/rider.ts` | Confirmed rider lines. Move a gap into `riderConfirmed` only after it is real |
-| `src/data/photos.ts` | Swap a stand-in `src` for a real file and set `downloadUrl` and `credit` |
+| `src/data/photos.ts` | Press photos, alt text, and the photographer credit |
 | `src/data/videos.ts` | Titles plus embed and watch URLs |
 | `src/data/placeholders.ts` | Wording of the dashed placeholder boxes |
 | `src/data/site.ts` | Nav, confirmed social links, page titles and descriptions |
@@ -80,7 +80,7 @@ The old kit’s Instagram view claim for Father’s Daughter is **not published*
 
 ### Photos
 
-Files in `public/images/stand-ins/` are upscaled crops from a low-resolution preview. They are labeled on the page and are not press downloads. Replace the file, then set `downloadUrl` (an `https` link) and `credit` in `src/data/photos.ts`.
+Press photos are the December 2026 studio set. The credit is “Photos by Dawson Bourdette” in `src/data/photos.ts`. Downloads in `public/press/` are web resolution, and `public/press/biff-press-photos-web.zip` is the same set. Full-resolution originals are still to come. Do not use `11-blue-red-hat-gnr-tee.jpg` as the hero or the Open Graph image. Cover art in `src/assets/covers/` is still the earlier low-resolution artwork.
 
 ### What never goes on the site
 

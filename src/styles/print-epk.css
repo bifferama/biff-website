@@ -24,7 +24,19 @@
   padding: 0.32in 0.45in 0.28in;
 }
 
-.sheet-head .wordmark { font-size: 54px; margin: 0; }
+.sheet-head .wordmark { font-size: 42px; margin: 0; }
+.sheet-head-grid {
+  display: grid;
+  grid-template-columns: 1.35in 1fr;
+  gap: 0.16in;
+  align-items: start;
+}
+.sheet-photo {
+  width: 1.35in;
+  height: auto;
+  display: block;
+  border: 2px solid #fff;
+}
 
 .sheet-kicker,
 .sheet-pitch,

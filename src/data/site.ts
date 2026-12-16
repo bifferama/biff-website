@@ -3,7 +3,7 @@ export const artistName = "B!FF";
 export const location = "Nashville, TN";
 
 /** Prepared from the 13 Dec 2026 Canva inventory. Change when copy is updated. */
-export const contentAsOf = "2026-12-15";
+export const contentAsOf = "2026-12-16";
 
 export const nav = [
   { href: "/music", label: "Music" },

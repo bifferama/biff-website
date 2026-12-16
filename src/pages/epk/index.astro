@@ -1,13 +1,13 @@
 ---
-import PhotoFigure from "../../components/PhotoFigure.astro";
 import Placeholder from "../../components/Placeholder.astro";
+import PressShot from "../../components/PressShot.astro";
 import ReleaseDetail from "../../components/ReleaseDetail.astro";
 import SocialLinks from "../../components/SocialLinks.astro";
 import Base from "../../layouts/Base.astro";
 import { bookingIntro, longBio, pitch, shortBio } from "../../data/bios";
 import { credits } from "../../data/credits";
 import { influences, soundLine } from "../../data/influences";
-import { pressPhotos, photoById } from "../../data/photos";
+import { photoById, photoCredit, pressPhotos, pressZipPath } from "../../data/photos";
 import { placeholderLead, placeholders } from "../../data/placeholders";
 import { pressQuotes } from "../../data/quotes";
 import { releases, safeEmbed, safeHttp } from "../../data/releases";
@@ -16,7 +16,7 @@ import { contentAsOf, pages } from "../../data/site";
 import { stats } from "../../data/stats";
 import { videos } from "../../data/videos";
 
-const live = photoById("live-keys");
+const studio = photoById("boots");
 const jumps = [
   ["#pitch", "Pitch"],
   ["#bio", "Bio"],
@@ -72,10 +72,17 @@ const jumps = [
     <div class="wrap">
       <h2 id="photos-heading" class="display plate">Press photos</h2>
       <div class="panel">
-        <p>These previews are low-resolution stand-ins. Do not download them for print, press, or posters.</p>
+        <p>{photoCredit}.</p>
+        <p>
+          <a href={pressZipPath} download="biff-press-photos-web.zip">Download all (web-resolution ZIP)</a>
+          · {photoCredit}
+        </p>
       </div>
-      <div class="photo-grid">
-        {pressPhotos.map((photo) => <PhotoFigure photo={photo} />)}
+      <Placeholder detail={placeholders.fullRes} />
+      <div class="photo-grid gallery">
+        {pressPhotos.map((photo) => (
+          <PressShot photo={photo} downloadable sizes="(min-width: 1000px) 30vw, (min-width: 700px) 45vw, 90vw" widths={[400, 640, 900]} />
+        ))}
       </div>
     </div>
   </section>
@@ -92,7 +99,7 @@ const jumps = [
     <div class="wrap">
       <h2 id="videos-heading" class="display plate">Video and live</h2>
       <div class="split">
-        <PhotoFigure photo={live} />
+        <PressShot photo={studio} sizes="(min-width: 880px) 340px, 86vw" widths={[480, 720]} />
         <div>
           {
             videos.length === 0 ? (

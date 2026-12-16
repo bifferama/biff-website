@@ -1,4 +1,5 @@
 ---
+import { Picture } from "astro:assets";
 import { placeholderLead, placeholders } from "../data/placeholders";
 import { linkLabels, safeEmbed, safeHttp, type Release, type ReleaseLinks } from "../data/releases";
 
@@ -18,14 +19,17 @@ const embed = safeEmbed(release.embedUrl);
 ---
 
 <article class="release-block panel" id={release.slug}>
-  <img
-    class="cover"
+  <Picture
     src={release.cover}
-    width={release.coverWidth}
-    height={release.coverHeight}
     alt={release.coverAlt}
+    formats={["avif", "webp"]}
+    fallbackFormat="jpg"
+    quality={70}
+    widths={[320, 480, 640]}
+    sizes="(min-width: 880px) 240px, 80vw"
     loading="lazy"
     decoding="async"
+    class="cover"
   />
   <div>
     <Heading class="display display-sm">{release.title}</Heading>

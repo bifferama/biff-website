@@ -1,12 +1,12 @@
 ---
-import PhotoFigure from "../components/PhotoFigure.astro";
+import PressShot from "../components/PressShot.astro";
 import Base from "../layouts/Base.astro";
 import { aboutParagraphs, signature } from "../data/bios";
 import { influences, soundLine } from "../data/influences";
 import { photoById } from "../data/photos";
 import { pages } from "../data/site";
 
-const about = photoById("about-red-lace");
+const about = photoById("listening");
 ---
 
 <Base title={pages.about.title} description={pages.about.description} pathname="/about">
@@ -16,7 +16,7 @@ const about = photoById("about-red-lace");
         <h1 class="display plate">Who is B!FF?</h1>
       </div>
       <div class="about-grid">
-        <PhotoFigure photo={about} />
+        <PressShot photo={about} sizes="(min-width: 880px) 320px, 86vw" />
         <div class="panel">
           {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
           <p class="signature">{signature}</p>

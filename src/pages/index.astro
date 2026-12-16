@@ -1,8 +1,9 @@
 ---
+import { Picture } from "astro:assets";
 import ContactForm from "../components/ContactForm.astro";
 import MailingListForm from "../components/MailingListForm.astro";
-import PhotoFigure from "../components/PhotoFigure.astro";
 import Placeholder from "../components/Placeholder.astro";
+import PressShot from "../components/PressShot.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import Base from "../layouts/Base.astro";
 import { aboutParagraphs, contactLines, pitch, signature } from "../data/bios";
@@ -13,25 +14,22 @@ import { pages } from "../data/site";
 import { formatShowDate, upcomingShows } from "../data/shows";
 import { safeHttp } from "../data/releases";
 
-const hero = photoById("hero-orange");
-const about = photoById("about-red-lace");
-const leopard = photoById("banner-leopard");
-const squat = photoById("blue-squat");
+const hero = photoById("headphones");
+const about = photoById("listening");
+const redBand = photoById("coat");
+const blueBand = photoById("offering");
+const showPhotos = [photoById("laughing"), photoById("stool"), photoById("frame")];
 const homeReleases = releases.filter((release) => release.onHome);
 ---
 
 <Base title={pages.home.title} description={pages.home.description} pathname="/" home>
-  <link slot="head" rel="preload" as="image" href={hero.src} />
-
   <section class="hero" aria-label="B!FF">
-    <img
-      class="hero-photo"
-      src={hero.src}
-      width={hero.width}
-      height={hero.height}
-      alt={hero.alt}
-      fetchpriority="high"
-      decoding="async"
+    <PressShot
+      photo={hero}
+      variant="hero"
+      eager
+      widths={[640, 960, 1400]}
+      sizes="100vw"
     />
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-content">
@@ -39,7 +37,6 @@ const homeReleases = releases.filter((release) => release.onHome);
         <p class="kicker plate">Let’s connect!</p>
         <SocialLinks />
       </div>
-      <Placeholder detail={placeholders.photo} />
     </div>
   </section>
 
@@ -51,14 +48,17 @@ const homeReleases = releases.filter((release) => release.onHome);
         {
           homeReleases.map((release) => (
             <a class="release-link" href={`/music#${release.slug}`}>
-              <img
-                class="cover"
+              <Picture
                 src={release.cover}
-                width={release.coverWidth}
-                height={release.coverHeight}
                 alt={release.coverAlt}
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                quality={70}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 800px) 30vw, 80vw"
                 loading="lazy"
                 decoding="async"
+                class="cover"
               />
               <span class="release-title">{release.title}</span>
               <span class="release-date">{release.dateLabel}</span>
@@ -78,7 +78,7 @@ const homeReleases = releases.filter((release) => release.onHome);
         <h2 id="about-heading" class="display plate">Who is B!FF?</h2>
       </div>
       <div class="about-grid">
-        <PhotoFigure photo={about} />
+        <PressShot photo={about} sizes="(min-width: 880px) 320px, 86vw" />
         <div class="panel">
           {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
           <p class="signature">{signature}</p>
@@ -91,6 +91,9 @@ const homeReleases = releases.filter((release) => release.onHome);
   <section class="band band-shows" id="shows" aria-labelledby="shows-heading">
     <div class="wrap center">
       <h2 id="shows-heading" class="display plate">Upcoming shows</h2>
+      <div class="photo-grid">
+        {showPhotos.map((photo) => <PressShot photo={photo} sizes="(min-width: 800px) 30vw, 86vw" widths={[400, 640]} />)}
+      </div>
       {
         upcomingShows.length === 0 ? (
           <>
@@ -129,7 +132,7 @@ const homeReleases = releases.filter((release) => release.onHome);
 
   <section class="band band-red photo-band" aria-label="Portrait on red">
     <div class="wrap">
-      <PhotoFigure photo={leopard} />
+      <PressShot photo={redBand} sizes="(min-width: 880px) 420px, 86vw" widths={[480, 800]} />
     </div>
   </section>
 
@@ -145,7 +148,7 @@ const homeReleases = releases.filter((release) => release.onHome);
 
   <section class="band band-blue photo-band" aria-label="Portrait on blue">
     <div class="wrap">
-      <PhotoFigure photo={squat} />
+      <PressShot photo={blueBand} sizes="(min-width: 880px) 420px, 86vw" widths={[480, 800]} />
     </div>
   </section>
 

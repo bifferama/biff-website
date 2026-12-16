@@ -1,3 +1,9 @@
+import type { ImageMetadata } from "astro";
+import fathersDaughter from "../assets/covers/fathers-daughter.jpg";
+import justALittleFaith from "../assets/covers/just-a-little-faith.jpg";
+import restOfOurLives from "../assets/covers/rest-of-our-lives.jpg";
+import lovingU from "../assets/covers/loving-u.jpg";
+
 export interface ReleaseLinks {
   spotify: string | null;
   appleMusic: string | null;
@@ -12,9 +18,7 @@ export interface Release {
   released: string;
   dateLabel: string;
   type: "Single";
-  cover: string;
-  coverWidth: number;
-  coverHeight: number;
+  cover: ImageMetadata;
   coverAlt: string;
   links: ReleaseLinks;
   /** Spotify or YouTube embed URL only. See safeEmbed(). */
@@ -37,9 +41,7 @@ export const releases: Release[] = [
     released: "2026-09",
     dateLabel: "Sep 2026",
     type: "Single",
-    cover: "/images/stand-ins/cover-fathers-daughter.jpg",
-    coverWidth: 640,
-    coverHeight: 640,
+    cover: fathersDaughter,
     coverAlt:
       "Cover art for Father’s Daughter: a Polaroid-style photo of two people. Low-resolution stand-in.",
     links: { ...emptyLinks },
@@ -52,9 +54,7 @@ export const releases: Release[] = [
     released: "2025-12",
     dateLabel: "Dec 2025",
     type: "Single",
-    cover: "/images/stand-ins/cover-just-a-little-faith.jpg",
-    coverWidth: 640,
-    coverHeight: 596,
+    cover: justALittleFaith,
     coverAlt:
       "Cover art for Just a Little Faith: a collage with the title in cut-out letters. Low-resolution stand-in.",
     links: { ...emptyLinks },
@@ -67,9 +67,7 @@ export const releases: Release[] = [
     released: "2025-02",
     dateLabel: "Feb 2025",
     type: "Single",
-    cover: "/images/stand-ins/cover-rest-of-our-lives.jpg",
-    coverWidth: 640,
-    coverHeight: 616,
+    cover: restOfOurLives,
     coverAlt:
       "Cover art for The Rest of Our Lives: a pink plush collage with heart-shaped sunglasses. Low-resolution stand-in.",
     links: { ...emptyLinks },
@@ -82,9 +80,7 @@ export const releases: Release[] = [
     released: "2023",
     dateLabel: "2023",
     type: "Single",
-    cover: "/images/stand-ins/cover-loving-u.jpg",
-    coverWidth: 640,
-    coverHeight: 754,
+    cover: lovingU,
     coverAlt:
       "Cover art for Loving U is Easy: a photo with pink script lettering. Low-resolution stand-in.",
     links: { ...emptyLinks },
