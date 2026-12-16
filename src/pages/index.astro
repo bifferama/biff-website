@@ -1,5 +1,5 @@
 ---
-import { Picture } from "astro:assets";
+import { getImage, Picture } from "astro:assets";
 import ContactForm from "../components/ContactForm.astro";
 import MailingListForm from "../components/MailingListForm.astro";
 import Placeholder from "../components/Placeholder.astro";
@@ -20,9 +20,23 @@ const redBand = photoById("coat");
 const blueBand = photoById("offering");
 const showPhotos = [photoById("laughing"), photoById("stool"), photoById("frame")];
 const homeReleases = releases.filter((release) => release.onHome);
+const heroPreload = await getImage({
+  src: hero.image,
+  width: 640,
+  format: "avif",
+  quality: 68,
+});
 ---
 
 <Base title={pages.home.title} description={pages.home.description} pathname="/" home>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={heroPreload.src}
+    type="image/avif"
+    fetchpriority="high"
+  />
   <section class="hero" aria-label="B!FF">
     <PressShot
       photo={hero}
