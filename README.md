@@ -189,6 +189,8 @@ Until you do, canonical URLs use `https://example.com`.
 
 Vercel will not keep mailing-list or contact submissions. Export them from a persistent disk, or plug in an adapter, before you rely on the forms.
 
+Pull requests get a preview deployment on the Vercel Hobby plan. The preview URL is posted on the pull request after a push. It is not the production site. Do not promote a preview to production from the Vercel dashboard unless you mean to replace the live site.
+
 ## Brand notes
 
 Colors and type follow the mockup. Headings are [Lilita One](https://fonts.google.com/specimen/Lilita+One). Body text is [Montserrat](https://fonts.google.com/specimen/Montserrat). Both are self-hosted with `@fontsource` (no Google Fonts request at runtime).
