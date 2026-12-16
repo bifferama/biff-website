@@ -1,7 +1,8 @@
 ---
-import { getImage, Picture } from "astro:assets";
+import { getImage } from "astro:assets";
 import ContactForm from "../components/ContactForm.astro";
 import MailingListForm from "../components/MailingListForm.astro";
+import MusicStage from "../components/MusicStage.astro";
 import Placeholder from "../components/Placeholder.astro";
 import PressShot from "../components/PressShot.astro";
 import SocialLinks from "../components/SocialLinks.astro";
@@ -9,20 +10,18 @@ import Base from "../layouts/Base.astro";
 import { aboutParagraphs, contactLines, pitch, signature } from "../data/bios";
 import { photoById } from "../data/photos";
 import { placeholders } from "../data/placeholders";
-import { releases } from "../data/releases";
 import { pages } from "../data/site";
 import { formatShowDate, upcomingShows } from "../data/shows";
 import { safeHttp } from "../data/releases";
 
-const hero = photoById("headphones");
-const about = photoById("listening");
-const redBand = photoById("coat");
-const blueBand = photoById("offering");
-const showPhotos = [photoById("laughing"), photoById("stool"), photoById("frame")];
-const homeReleases = releases.filter((release) => release.onHome);
+const hero = photoById("beret");
+const about = photoById("gnr");
+const redBand = photoById("leopard");
+const blueBand = photoById("crouch");
+const showsPhoto = photoById("jersey");
 const heroPreload = await getImage({
   src: hero.image,
-  width: 640,
+  width: 960,
   format: "avif",
   quality: 68,
 });
@@ -54,37 +53,11 @@ const heroPreload = await getImage({
     </div>
   </section>
 
-  <section class="band band-music" id="music" aria-labelledby="music-heading">
-    <div class="wrap center">
-      <h2 id="music-heading" class="display plate">Music</h2>
-      <p class="kicker plate">Listen now</p>
-      <div class="releases">
-        {
-          homeReleases.map((release) => (
-            <a class="release-link" href={`/music#${release.slug}`}>
-              <Picture
-                src={release.cover}
-                alt={release.coverAlt}
-                formats={["avif", "webp"]}
-                fallbackFormat="jpg"
-                quality={70}
-                widths={[320, 480, 640]}
-                sizes="(min-width: 800px) 30vw, 80vw"
-                loading="lazy"
-                decoding="async"
-                class="cover"
-              />
-              <span class="release-title">{release.title}</span>
-              <span class="release-date">{release.dateLabel}</span>
-            </a>
-          ))
-        }
-      </div>
-      <p class="actions" style="justify-content: center;">
-        <a class="button" href="/music">All releases</a>
-      </p>
-    </div>
-  </section>
+  <MusicStage>
+    <p class="actions" style="justify-content: center;">
+      <a class="button" href="/music">Release details</a>
+    </p>
+  </MusicStage>
 
   <section class="band band-about" id="about" aria-labelledby="about-heading">
     <div class="wrap">
@@ -105,9 +78,7 @@ const heroPreload = await getImage({
   <section class="band band-shows" id="shows" aria-labelledby="shows-heading">
     <div class="wrap center">
       <h2 id="shows-heading" class="display plate">Upcoming shows</h2>
-      <div class="photo-grid">
-        {showPhotos.map((photo) => <PressShot photo={photo} sizes="(min-width: 800px) 30vw, 86vw" widths={[400, 640]} />)}
-      </div>
+      <PressShot photo={showsPhoto} sizes="(min-width: 880px) 380px, 78vw" widths={[480, 800]} />
       {
         upcomingShows.length === 0 ? (
           <>

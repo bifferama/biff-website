@@ -1,23 +1,21 @@
 ---
 import { Picture } from "astro:assets";
-import { downloadPath, photoCredit, type PressPhoto } from "../data/photos";
+import { downloadPath, type PressPhoto } from "../data/photos";
 
 interface Props {
   photo: PressPhoto;
   eager?: boolean;
-  /** Hero fills its section. Frame is a bordered portrait. */
   variant?: "frame" | "hero";
   sizes?: string;
   widths?: number[];
-  /** Gallery items get a web-resolution download and the full-size note. */
   downloadable?: boolean;
 }
 const {
   photo,
   eager = false,
   variant = "frame",
-  sizes = "(min-width: 900px) 340px, 88vw",
-  widths = [480, 720, 960],
+  sizes = "(min-width: 900px) 420px, 86vw",
+  widths = [480, 800, 1100],
   downloadable = false,
 } = Astro.props;
 ---
@@ -37,19 +35,15 @@ const {
     class={variant === "hero" ? "hero-photo" : "press-img"}
     pictureAttributes={{ class: variant === "hero" ? "hero-frame" : "press-frame" }}
   />
-  <figcaption class={variant === "hero" ? "hero-credit" : "photo-caption"}>
-    <p class="credit">{photoCredit}</p>
-    {
-      downloadable && (
-        <>
-          <p>
-            <a href={downloadPath(photo)} download={photo.file}>
-              Download web-resolution JPEG
-            </a>
-            <span class="credit-inline"> · {photoCredit}</span>
-          </p>
-        </>
-      )
-    }
-  </figcaption>
+  {
+    downloadable && (
+      <figcaption class="photo-caption">
+        <p>
+          <a href={downloadPath(photo)} download={photo.file}>
+            Download web-resolution JPEG
+          </a>
+        </p>
+      </figcaption>
+    )
+  }
 </figure>

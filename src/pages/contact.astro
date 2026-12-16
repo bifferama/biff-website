@@ -2,22 +2,17 @@
 import ContactForm from "../components/ContactForm.astro";
 import MailingListForm from "../components/MailingListForm.astro";
 import Placeholder from "../components/Placeholder.astro";
-import PressShot from "../components/PressShot.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import Base from "../layouts/Base.astro";
 import { bookingIntro, contactLines } from "../data/bios";
 import { placeholderLead, placeholders } from "../data/placeholders";
-import { photoById } from "../data/photos";
 import { pages } from "../data/site";
-
-const contactPhoto = photoById("sunglasses");
 ---
 
 <Base title={pages.contact.title} description={pages.contact.description} pathname="/contact">
   <section class="band band-black">
     <div class="wrap contact-grid">
       <div>
-        <PressShot photo={contactPhoto} sizes="(min-width: 880px) 280px, 70vw" widths={[400, 640]} />
         <h1 class="display">Contact</h1>
         {contactLines.map((line) => <p>{line}</p>)}
         <p>{bookingIntro}</p>

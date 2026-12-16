@@ -80,7 +80,7 @@ The old kit’s Instagram view claim for Father’s Daughter is **not published*
 
 ### Photos
 
-Press photos are the December 2026 studio set. The credit is “Photos by Dawson Bourdette” in `src/data/photos.ts`. Downloads in `public/press/` are web resolution, and `public/press/biff-press-photos-web.zip` is the same set. Full-resolution originals are still to come. Do not use `11-blue-red-hat-gnr-tee.jpg` as the hero or the Open Graph image. Cover art in `src/assets/covers/` is still the earlier low-resolution artwork.
+Press photos are the six-shot set in `src/assets/press/`. The credit “Photos by Dawson Bourdette” is in the footer, once on the EPK photo section, in the one-page PDF, and in the download JPEG comment plus `public/press/CREDIT.txt`. It is not a caption under each photo. Downloads are web resolution. The unlabeled pink picnic cover is used for The Rest of Our Lives.
 
 ### What never goes on the site
 

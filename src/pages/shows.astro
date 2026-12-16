@@ -8,7 +8,7 @@ import { safeHttp } from "../data/releases";
 import { pages } from "../data/site";
 import { formatShowDate, pastShows, upcomingShows } from "../data/shows";
 
-const showPhotos = [photoById("laughing"), photoById("stool"), photoById("frame")];
+const showsPhoto = photoById("jersey");
 ---
 
 <Base title={pages.shows.title} description={pages.shows.description} pathname="/shows">
@@ -17,8 +17,8 @@ const showPhotos = [photoById("laughing"), photoById("stool"), photoById("frame"
       <div class="center">
         <h1 class="display plate">Upcoming shows</h1>
       </div>
-      <div class="photo-grid">
-        {showPhotos.map((photo) => <PressShot photo={photo} sizes="(min-width: 800px) 30vw, 86vw" widths={[400, 640]} />)}
+      <div class="center">
+        <PressShot photo={showsPhoto} sizes="(min-width: 880px) 380px, 78vw" widths={[480, 800]} />
       </div>
       {
         upcomingShows.length === 0 ? (

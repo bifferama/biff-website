@@ -1,0 +1,58 @@
+---
+import { Picture } from "astro:assets";
+import { photoById } from "../data/photos";
+import { releases } from "../data/releases";
+
+interface Props {
+  level?: "h1" | "h2";
+}
+const { level = "h2" } = Astro.props;
+const Heading = level;
+const background = photoById("headphones");
+---
+
+<section class="band band-music music-stage" id="music" aria-labelledby="music-heading">
+  <div class="music-bg" aria-hidden="true">
+    <Picture
+      src={background.image}
+      alt=""
+      formats={["avif", "webp"]}
+      fallbackFormat="jpg"
+      quality={62}
+      widths={[640, 1100, 1600]}
+      sizes="100vw"
+      loading="lazy"
+      decoding="async"
+      class="music-bg-img"
+      pictureAttributes={{ class: "music-bg-frame" }}
+    />
+  </div>
+  <div class="music-scrim" aria-hidden="true"></div>
+  <div class="wrap center">
+    <Heading id="music-heading" class="display plate">Music</Heading>
+    <p class="kicker plate">Listen now</p>
+    <div class="releases">
+      {
+        releases.map((release) => (
+          <a class="release-link release-pop" href={`/music#${release.slug}`}>
+            <Picture
+              src={release.cover}
+              alt={release.coverAlt}
+              formats={["avif", "webp"]}
+              fallbackFormat="jpg"
+              quality={72}
+              widths={[320, 480, 720]}
+              sizes="(min-width: 1000px) 22vw, (min-width: 700px) 40vw, 80vw"
+              loading="lazy"
+              decoding="async"
+              class="cover"
+            />
+            <span class="release-title">{release.title}</span>
+            <span class="release-date">{release.dateLabel}</span>
+          </a>
+        ))
+      }
+    </div>
+    <slot />
+  </div>
+</section>

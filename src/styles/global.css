@@ -242,7 +242,7 @@ h1.wordmark { margin: 0; }
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: center 32%;
+  object-position: center 42%;
   border: 0;
 }
 .hero .hero-frame { display: block; margin: 0; }
@@ -670,15 +670,62 @@ blockquote {
 
 blockquote footer { font-weight: 800; margin-bottom: 0.8rem; }
 
+.release-pop { opacity: 1; transform: none; }
+.js .release-pop {
+  opacity: 0;
+  transform: translateY(36px) scale(0.9);
+}
+.js .release-pop.is-shown {
+  animation: release-bounce 0.72s cubic-bezier(0.18, 1.4, 0.36, 1) both;
+}
+.releases .release-pop:nth-child(2).is-shown { animation-delay: 0.08s; }
+.releases .release-pop:nth-child(3).is-shown { animation-delay: 0.16s; }
+.releases .release-pop:nth-child(4).is-shown { animation-delay: 0.24s; }
+@keyframes release-bounce {
+  0% { opacity: 0; transform: translateY(40px) scale(0.88); }
+  55% { opacity: 1; transform: translateY(-10px) scale(1.05); }
+  100% { opacity: 1; transform: none; }
+}
+.music-stage { position: relative; overflow: hidden; }
+.music-bg, .music-scrim { position: absolute; inset: 0; }
+.music-bg { z-index: 0; }
+.music-scrim {
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(2, 7, 81, 0.62), rgba(137, 51, 155, 0.45) 42%, rgba(2, 7, 81, 0.7));
+}
+.music-bg-frame, .music-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+.music-stage .wrap { position: relative; z-index: 1; }
+.band-shows .photo,
+.band-red .photo,
+.band-blue .photo {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
 @media (min-width: 800px) {
-  .releases { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .releases { grid-template-columns: 1fr 1fr; align-items: start; }
   .stats { grid-template-columns: 1fr 1fr; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
   .photo-grid.duo { grid-template-columns: 1fr 1fr; max-width: 860px; margin-inline: auto; }
   .card-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 1000px) {
+  .releases { grid-template-columns: repeat(4, 1fr); }
   .photo-grid.gallery { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .release-pop,
+  .js .release-pop.is-shown {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 @media (min-width: 880px) {
@@ -689,7 +736,7 @@ blockquote footer { font-weight: 800; margin-bottom: 0.8rem; }
   .jump { position: sticky; top: 5rem; }
   .hero { height: 78vh; max-height: none; min-height: 620px; }
   .hero-photo,
-  .hero .hero-frame img { object-position: center 28%; }
+  .hero .hero-frame img { object-position: center 46%; }
   .hero-content { justify-items: end; text-align: right; }
   .about-grid,
   .contact-grid,

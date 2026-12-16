@@ -1,8 +1,8 @@
 import type { ImageMetadata } from "astro";
 import fathersDaughter from "../assets/covers/fathers-daughter.jpg";
 import justALittleFaith from "../assets/covers/just-a-little-faith.jpg";
-import restOfOurLives from "../assets/covers/rest-of-our-lives.jpg";
-import lovingU from "../assets/covers/loving-u.jpg";
+import restOfOurLives from "../assets/covers/pink-picnic-disco-balls-unlabeled.jpg";
+import lovingU from "../assets/covers/loving-u-is-easy.jpg";
 
 export interface ReleaseLinks {
   spotify: string | null;
@@ -43,7 +43,7 @@ export const releases: Release[] = [
     type: "Single",
     cover: fathersDaughter,
     coverAlt:
-      "Cover art for Father’s Daughter: a Polaroid-style photo of two people. Low-resolution stand-in.",
+      "Cover art for Father’s Daughter: a Polaroid of a man and a young girl, with the title written underneath.",
     links: { ...emptyLinks },
     embedUrl: null,
     onHome: true,
@@ -56,7 +56,7 @@ export const releases: Release[] = [
     type: "Single",
     cover: justALittleFaith,
     coverAlt:
-      "Cover art for Just a Little Faith: a collage with the title in cut-out letters. Low-resolution stand-in.",
+      "Cover art for Just a Little Faith: a collage with cut-out title letters, stars, roses, and photos.",
     links: { ...emptyLinks },
     embedUrl: null,
     onHome: true,
@@ -69,7 +69,7 @@ export const releases: Release[] = [
     type: "Single",
     cover: restOfOurLives,
     coverAlt:
-      "Cover art for The Rest of Our Lives: a pink plush collage with heart-shaped sunglasses. Low-resolution stand-in.",
+      "Cover art for The Rest of Our Lives: a pink picnic cloth with disco balls, heart-shaped sunglasses, and a Polaroid.",
     links: { ...emptyLinks },
     embedUrl: null,
     onHome: true,
@@ -82,10 +82,10 @@ export const releases: Release[] = [
     type: "Single",
     cover: lovingU,
     coverAlt:
-      "Cover art for Loving U is Easy: a photo with pink script lettering. Low-resolution stand-in.",
+      "Cover art for Loving U is Easy: a person outdoors with windblown blonde hair and pink script lettering.",
     links: { ...emptyLinks },
     embedUrl: null,
-    onHome: false,
+    onHome: true,
   },
 ];
 

@@ -38,3 +38,21 @@ document.querySelectorAll<HTMLFormElement>("form[data-enhance]").forEach((form) 
 document.querySelector<HTMLButtonElement>("[data-print]")?.addEventListener("click", () => {
   window.print();
 });
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cards = document.querySelectorAll<HTMLElement>(".release-pop");
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  cards.forEach((card) => card.classList.add("is-shown"));
+} else {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-shown");
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.28, rootMargin: "0px 0px -8% 0px" },
+  );
+  cards.forEach((card) => observer.observe(card));
+}

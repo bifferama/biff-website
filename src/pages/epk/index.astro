@@ -7,7 +7,7 @@ import Base from "../../layouts/Base.astro";
 import { bookingIntro, longBio, pitch, shortBio } from "../../data/bios";
 import { credits } from "../../data/credits";
 import { influences, soundLine } from "../../data/influences";
-import { photoById, photoCredit, pressPhotos, pressZipPath } from "../../data/photos";
+import { photoCredit, pressPhotos, pressZipPath } from "../../data/photos";
 import { placeholderLead, placeholders } from "../../data/placeholders";
 import { pressQuotes } from "../../data/quotes";
 import { releases, safeEmbed, safeHttp } from "../../data/releases";
@@ -16,7 +16,6 @@ import { contentAsOf, pages } from "../../data/site";
 import { stats } from "../../data/stats";
 import { videos } from "../../data/videos";
 
-const studio = photoById("boots");
 const jumps = [
   ["#pitch", "Pitch"],
   ["#bio", "Bio"],
@@ -75,7 +74,6 @@ const jumps = [
         <p>{photoCredit}.</p>
         <p>
           <a href={pressZipPath} download="biff-press-photos-web.zip">Download all (web-resolution ZIP)</a>
-          · {photoCredit}
         </p>
       </div>
       <Placeholder detail={placeholders.fullRes} />
@@ -99,7 +97,6 @@ const jumps = [
     <div class="wrap">
       <h2 id="videos-heading" class="display plate">Video and live</h2>
       <div class="split">
-        <PressShot photo={studio} sizes="(min-width: 880px) 340px, 86vw" widths={[480, 720]} />
         <div>
           {
             videos.length === 0 ? (

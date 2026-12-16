@@ -1,25 +1,16 @@
 ---
+import MusicStage from "../components/MusicStage.astro";
 import Placeholder from "../components/Placeholder.astro";
-import PressShot from "../components/PressShot.astro";
 import ReleaseDetail from "../components/ReleaseDetail.astro";
 import Base from "../layouts/Base.astro";
-import { photoById } from "../data/photos";
 import { placeholders } from "../data/placeholders";
 import { releases } from "../data/releases";
 import { pages } from "../data/site";
-
-const musicPhotos = [photoById("beret"), photoById("glasses")];
 ---
 
 <Base title={pages.music.title} description={pages.music.description} pathname="/music">
-  <section class="band band-music">
-    <div class="wrap center">
-      <h1 class="display plate">Music</h1>
-      <p class="kicker plate">Listen now</p>
-      <div class="photo-grid duo">
-        {musicPhotos.map((photo) => <PressShot photo={photo} sizes="(min-width: 800px) 40vw, 86vw" widths={[480, 720]} />)}
-      </div>
-    </div>
+  <MusicStage level="h1" />
+  <section class="band band-music" aria-label="Release details">
     <div class="wrap">
       {releases.map((release) => <ReleaseDetail release={release} />)}
       <Placeholder detail={placeholders.qr} />
