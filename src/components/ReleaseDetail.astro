@@ -49,7 +49,7 @@ const embed = safeEmbed(release.embedUrl);
       missing.length > 0 && (
         <div class="placeholder" role="note">
           <p>
-            <strong>{placeholderLead}.</strong>
+            <strong>{placeholderLead}.</strong>{" "}
             {placeholders.streaming} {missing.join(", ")} for {release.title}.
           </p>
         </div>
@@ -61,7 +61,7 @@ const embed = safeEmbed(release.embedUrl);
       ) : (
         <div class="placeholder embed-slot" role="note">
           <p>
-            <strong>{placeholderLead}.</strong> {placeholders.embed}
+            <strong>{placeholderLead}.</strong>{" "}{placeholders.embed}
           </p>
         </div>
       )

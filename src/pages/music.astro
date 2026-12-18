@@ -9,8 +9,8 @@ import { pages } from "../data/site";
 ---
 
 <Base title={pages.music.title} description={pages.music.description} pathname="/music">
-  <MusicStage level="h1" />
-  <section class="band band-music" aria-label="Release details">
+  <MusicStage level="h1" title="Music" showPlaceholders={false} />
+  <section class="band" aria-label="Release details">
     <div class="wrap">
       {releases.map((release) => <ReleaseDetail release={release} />)}
       <Placeholder detail={placeholders.qr} />

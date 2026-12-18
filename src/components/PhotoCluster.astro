@@ -1,0 +1,28 @@
+---
+import Polaroid from "./Polaroid.astro";
+import PressShot from "./PressShot.astro";
+import { photoById } from "../data/photos";
+
+const shots = [
+  { id: "jersey", tilt: -2.1, delay: "0s" },
+  { id: "leopard", tilt: 1.8, delay: "0.08s" },
+  { id: "crouch", tilt: 1.5, delay: "0.16s" },
+  { id: "gnr", tilt: -1.6, delay: "0.24s" },
+];
+---
+
+<div class="cluster">
+  {
+    shots.map((shot) => (
+      <div class="reveal" style={`--d:${shot.delay}`}>
+        <Polaroid tilt={shot.tilt}>
+          <PressShot
+            photo={photoById(shot.id)}
+            sizes="(min-width: 980px) 240px, 42vw"
+            widths={[280, 420, 640]}
+          />
+        </Polaroid>
+      </div>
+    ))
+  }
+</div>

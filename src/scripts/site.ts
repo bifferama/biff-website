@@ -40,10 +40,11 @@ document.querySelector<HTMLButtonElement>("[data-print]")?.addEventListener("cli
 });
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cards = document.querySelectorAll<HTMLElement>(".release-pop");
+const reveals = document.querySelectorAll<HTMLElement>(".reveal");
 if (reduceMotion || !("IntersectionObserver" in window)) {
-  cards.forEach((card) => card.classList.add("is-shown"));
-} else {
+  reveals.forEach((node) => node.classList.add("is-shown"));
+} else if (reveals.length > 0) {
+  document.documentElement.classList.add("reveal-ready");
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -52,7 +53,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
         observer.unobserve(entry.target);
       }
     },
-    { threshold: 0.28, rootMargin: "0px 0px -8% 0px" },
+    { threshold: 0.18, rootMargin: "0px 0px -6% 0px" },
   );
-  cards.forEach((card) => observer.observe(card));
+  reveals.forEach((node) => observer.observe(node));
 }

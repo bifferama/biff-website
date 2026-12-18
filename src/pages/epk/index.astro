@@ -32,7 +32,7 @@ const jumps = [
 ];
 ---
 
-<Base title={pages.epk.title} description={pages.epk.description} pathname="/epk">
+<Base title={pages.epk.title} description={pages.epk.description} pathname="/epk" variant="epk">
   <nav class="jump" aria-label="Press kit sections">
     {jumps.map(([href, label]) => <a href={href}>{label}</a>)}
   </nav>
@@ -141,7 +141,7 @@ const jumps = [
               ) : (
                 <div class="placeholder" role="note">
                   <p>
-                    <strong>{placeholderLead}.</strong> {stat.label}. {stat.pendingNote}
+                    <strong>{placeholderLead}.</strong>{" "}{stat.label}. {stat.pendingNote}
                   </p>
                 </div>
               )}
@@ -229,7 +229,7 @@ const jumps = [
     <div class="wrap">
       <h2 id="stage-heading" class="display">Stage plot</h2>
       <div class="placeholder stage-slot" role="note">
-        <p><strong>{placeholderLead}.</strong> {placeholders.stagePlot}</p>
+        <p><strong>{placeholderLead}.</strong>{" "}{placeholders.stagePlot}</p>
       </div>
     </div>
   </section>

@@ -7,6 +7,7 @@ export const contentAsOf = "2026-12-16";
 
 export const nav = [
   { href: "/music", label: "Music" },
+  { href: "/merch", label: "Merch" },
   { href: "/epk", label: "EPK" },
   { href: "/shows", label: "Shows" },
   { href: "/about", label: "About" },
@@ -64,6 +65,11 @@ export const pages = {
     title: "Contact and Booking | B!FF",
     description:
       "Book B!FF or say hello. Booking, press, and everything else goes through the contact form. No public email or phone is listed.",
+  },
+  merch: {
+    title: "Merch | B!FF",
+    description:
+      "B!FF merch drop, coming soon. Tee, tote, vinyl, cassette, and sticker teasers. Join the drop list. Nothing is for sale yet.",
   },
 } as const;
 

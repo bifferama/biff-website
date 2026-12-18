@@ -34,6 +34,12 @@ export const aboutParagraphs = [
 
 export const signature = "B!ff";
 
+/** Brand line for the homepage and the about pull-quote. */
+export const artistStatement =
+  "I make bright, maximalist music with a soft heart. It isn't afraid of the dark, but it doesn't live there, and it asks the deep questions and then invites you to answer them with me.";
+
+export const heroLede = "I make bright, maximalist music with a soft heart.";
+
 /** Playful contact copy from the website mockup. */
 export const contactLines = [
   "Want to meet me in real life for some reason?",

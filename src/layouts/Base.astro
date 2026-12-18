@@ -1,7 +1,6 @@
 ---
 import "@fontsource/lilita-one/latin-400.css";
 import "@fontsource/montserrat/latin-400.css";
-import "@fontsource/montserrat/latin-600.css";
 import "@fontsource/montserrat/latin-700.css";
 import "@fontsource/montserrat/latin-800.css";
 import "../styles/global.css";
@@ -14,7 +13,7 @@ interface Props {
   description: string;
   pathname?: string;
   noindex?: boolean;
-  home?: boolean;
+  variant?: string;
 }
 
 const {
@@ -22,7 +21,7 @@ const {
   description,
   pathname = Astro.url.pathname,
   noindex = false,
-  home = false,
+  variant,
 } = Astro.props;
 
 const canonical = pageUrl(pathname, Astro.site);
@@ -62,7 +61,7 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex ? <meta name="robots" content="noindex" /> : null}
-    <meta name="theme-color" content="#020751" />
+    <meta name="theme-color" content="#fbf6ea" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={artistName} />
     <meta property="og:title" content={title} />
@@ -71,21 +70,21 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="B!FF laughing in headphones against a yellow backdrop. Photos by Dawson Bourdette." />
+    <meta property="og:image:alt" content="B!FF laughing in headphones against a yellow backdrop." />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <meta name="twitter:image:alt" content="B!FF laughing in headphones against a yellow backdrop. Photos by Dawson Bourdette." />
+    <meta name="twitter:image:alt" content="B!FF laughing in headphones against a yellow backdrop." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="apple-mobile-web-app-title" content={artistName} />
     <slot name="head" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body>
+  <body class={variant}>
     <a class="skip" href="#content">Skip to content</a>
-    <Header home={home} />
+    <Header />
     <main id="content">
       <slot />
     </main>

@@ -1,8 +1,8 @@
 # B!FF website and electronic press kit
 
-Static site for **B!FF**, an independent pop, soul, and R&B singer-songwriter and keys player in Nashville. Home, music, shows, about, contact, and a booking press kit (EPK), plus a one-page print sheet.
+Static site for **B!FF**, an independent pop, soul, and R&B singer-songwriter and keys player in Nashville. Home, music, merch, shows, about, contact, and a booking press kit (EPK), plus a one-page print sheet.
 
-The look follows the website mockup: full-width gradient bands, a blocky white **B!FF** wordmark with a pink shadow, and chunky display headings. The EPK uses that same system instead of the older all-blue one-sheet. There is no merch section.
+The look is a paper scrapbook: buttercup, cherry, cobalt, and bubblegum stickers, Polaroid frames, a vinyl shelf, and a ticket-stub shows section. It does not follow the earlier full-width gradient mockup. Merch is a coming-soon lookbook, not a shop.
 
 Astro builds static pages and two serverless routes (mailing list and contact). It deploys on the Vercel free tier.
 
@@ -10,8 +10,9 @@ Astro builds static pages and two serverless routes (mailing list and contact). 
 
 | Path | What it is |
 | --- | --- |
-| `/` | Home, in the mockup’s section order, without merch |
+| `/` | Home: hero, singles shelf, scrapbook about, shows, contact |
 | `/music` | Four singles, with streaming-link and embed slots |
+| `/merch` | Merch-drop teaser and drop-list signup. No prices or checkout |
 | `/epk` | Press kit for venues and press |
 | `/epk/print` | One-page sheet. Use the browser’s print dialog to save a PDF |
 | `/epk/biff-epk.pdf` | The same sheet, already saved as a PDF |
@@ -193,9 +194,9 @@ Pull requests get a preview deployment on the Vercel Hobby plan. The preview URL
 
 ## Brand notes
 
-Colors and type follow the mockup. Headings are [Lilita One](https://fonts.google.com/specimen/Lilita+One). Body text is [Montserrat](https://fonts.google.com/specimen/Montserrat). Both are self-hosted with `@fontsource` (no Google Fonts request at runtime).
+Headings are [Lilita One](https://fonts.google.com/specimen/Lilita+One). Body text is [Montserrat](https://fonts.google.com/specimen/Montserrat). Both are self-hosted with `@fontsource` (no Google Fonts request at runtime).
 
-Section gradients, top to bottom on the home page: orange hero, pink-to-gold music, blue about, green-to-purple shows, red portrait band, black EPK band, blue portrait band, black contact. The header is a solid navy bar so the white wordmark and links stay readable. The mockup repeated the header on the photo bands; this site keeps a single header so keyboard and screen-reader users are not given the same links three times.
+Color comes from the press photos: buttercup yellow, cherry red, cobalt blue, grassy green, warm paper, and bubblegum pink, with ink for text. The header is a single paper bar. Motion is CSS plus a small intersection observer, and it turns off when `prefers-reduced-motion: reduce` is set. The photographer credit appears in the footer, and once beside the EPK press photos. It is not a caption under each photo.
 
 ## Project scripts
 
