@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import Placeholder from "./Placeholder.astro";
+import Y2kMark from "./Y2kMark.astro";
 import { placeholders } from "../data/placeholders";
 import { linkLabels, releases, type ReleaseLinks } from "../data/releases";
 
@@ -11,13 +12,15 @@ interface Props {
 }
 const { level = "h2", title = "The singles", showPlaceholders = true } = Astro.props;
 const Heading = level;
-const labels = ["var(--yellow)", "var(--cobalt)", "var(--pink)", "var(--green)"];
+const labels = ["var(--sun)", "var(--aqua)", "var(--pink)", "var(--lime)"];
 const services = (Object.keys(linkLabels) as (keyof ReleaseLinks)[]).map((key) => linkLabels[key]);
 ---
 
 <section class="shelf-section" id="music" aria-labelledby="music-heading">
   <div class="wrap">
     <div class="section-head">
+      <Y2kMark kind="cassette" />
+      <Y2kMark kind="cd" />
       <p class="kicker">Now playing</p>
       <Heading id="music-heading" class="display">{title}</Heading>
       <p class="section-lead">

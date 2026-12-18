@@ -9,6 +9,7 @@ import Placeholder from "../components/Placeholder.astro";
 import Polaroid from "../components/Polaroid.astro";
 import PressShot from "../components/PressShot.astro";
 import ShowsPoster from "../components/ShowsPoster.astro";
+import Y2kMark from "../components/Y2kMark.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import Base from "../layouts/Base.astro";
 import { aboutParagraphs, artistStatement, contactLines, heroLede, signature } from "../data/bios";
@@ -37,6 +38,7 @@ const heroPreload = await getImage({
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <Y2kMark kind="smiley" />
         <p class="kicker">Nashville, TN · Pop, soul, and R&amp;B</p>
         <h1 class="kinetic" aria-label="B!FF">
           <span class="k-letter" style="--i:0" aria-hidden="true">B</span><span class="k-letter" style="--i:1" aria-hidden="true">!</span><span class="k-letter" style="--i:2" aria-hidden="true">F</span><span class="k-letter" style="--i:3" aria-hidden="true">F</span>
@@ -54,6 +56,7 @@ const heroPreload = await getImage({
         <SocialLinks />
       </div>
       <div class="hero-photo-col">
+        <Y2kMark kind="sparkle" />
         <span class="star star-a floater" style="--r:-14deg; --delay:-0.6s" aria-hidden="true">★</span>
         <Polaroid class="hero-polaroid" tilt={-2.4}>
           <span class="tape" aria-hidden="true"></span>
@@ -64,12 +67,14 @@ const heroPreload = await getImage({
             sizes="(min-width: 1000px) 440px, 86vw"
           />
         </Polaroid>
+        <Y2kMark kind="heart" />
         <span class="star star-b floater" style="--r:10deg; --delay:-1.8s" aria-hidden="true">✦</span>
       </div>
     </div>
   </section>
 
   <Marquee />
+  <div class="zebra" aria-hidden="true"></div>
 
   <MusicStage>
     <p class="actions">

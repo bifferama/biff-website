@@ -2,6 +2,7 @@
 import Placeholder from "./Placeholder.astro";
 import Polaroid from "./Polaroid.astro";
 import PressShot from "./PressShot.astro";
+import Y2kMark from "./Y2kMark.astro";
 import { photoById } from "../data/photos";
 import { placeholders } from "../data/placeholders";
 import { safeHttp } from "../data/releases";
@@ -20,6 +21,7 @@ const photo = photoById("headphones");
 <section class="gigs" id="shows" aria-labelledby="shows-heading">
   <div class="wrap">
     <div class="poster">
+      <Y2kMark kind="burst" />
       <div>
         <p class="kicker">Live · a gig poster, not a lineup</p>
         <Heading id="shows-heading" class="display">Shows</Heading>
