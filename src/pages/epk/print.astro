@@ -9,9 +9,8 @@ import { pitch, shortBio } from "../../data/bios";
 import { credits } from "../../data/credits";
 import { influences, soundLine } from "../../data/influences";
 import { releases } from "../../data/releases";
-import { riderConfirmed } from "../../data/rider";
 import { photoCredit } from "../../data/photos";
-import { contentAsOf, publicSiteHost, socials } from "../../data/site";
+import { contentAsOf, publicEmail, publicSiteHost, socials } from "../../data/site";
 
 const origin = publicSiteHost(Astro.site);
 const contactUrl = origin ? `${origin}/contact` : "/contact";
@@ -78,28 +77,23 @@ const canonical = origin ? `${origin}/epk/print` : "/epk/print";
           <p class="sheet-bio">{soundLine} Influences: {influences.join(", ")}.</p>
         </section>
       </div>
-      <div class="sheet-cols">
-        <section>
-          <h2>What I’ll need to perform</h2>
-          <ul>
-            {riderConfirmed.map((item) => <li>{item}</li>)}
-          </ul>
-        </section>
-        <section>
-          <h2>Booking</h2>
-          <ul>
-            {socials.map((social) => (
-              <li>
-                {social.label}: {social.href}
-              </li>
-            ))}
-            <li>Booking form: {contactUrl}</li>
-          </ul>
-        </section>
-      </div>
+      <section>
+        <h2>Booking</h2>
+        <ul>
+          {socials.map((social) => (
+            <li>
+              {social.label}: {social.href}
+            </li>
+          ))}
+          <li>
+            Email: <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
+          </li>
+          <li>Booking form: {contactUrl}</li>
+        </ul>
+      </section>
       <p class="sheet-foot">
         {photoCredit}. The photo on this sheet is web resolution. Full-resolution originals are still to come.
-        Not confirmed, and not printed here as fact: stats, press quotes, show dates, stage plot, a public email, and a public phone number.
+        Not confirmed, and not printed here as fact: stats, press quotes, show dates, and a public phone number.
         Full press kit: {epkUrl}. The long bio lives on that page.
       </p>
     </article>

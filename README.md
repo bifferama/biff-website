@@ -1,8 +1,8 @@
 # B!FF website and electronic press kit
 
-Static site for **B!FF**, an independent pop, soul, and R&B singer-songwriter and keys player in Nashville. Home, music, shows, about, contact, and a booking press kit (EPK), plus a one-page print sheet.
+Static site for **B!FF**, an independent pop, soul, and R&B singer-songwriter and keys player in Nashville. Home, music, merch, shows, about, contact, and a booking press kit (EPK), plus a one-page print sheet.
 
-The look follows the website mockup: full-width gradient bands, a blocky white **B!FF** wordmark with a pink shadow, and chunky display headings. The EPK uses that same system instead of the older all-blue one-sheet. There is no merch section.
+The look is a paper scrapbook: buttercup, cherry, cobalt, and bubblegum stickers, Polaroid frames, a vinyl shelf, and a ticket-stub shows section. It does not follow the earlier full-width gradient mockup. Merch is a coming-soon lookbook, not a shop.
 
 Astro builds static pages and two serverless routes (mailing list and contact). It deploys on the Vercel free tier.
 
@@ -10,8 +10,9 @@ Astro builds static pages and two serverless routes (mailing list and contact). 
 
 | Path | What it is |
 | --- | --- |
-| `/` | Home, in the mockup’s section order, without merch |
+| `/` | Home: hero, singles shelf, scrapbook about, shows, contact |
 | `/music` | Four singles, with streaming-link and embed slots |
+| `/merch` | Merch-drop teaser and drop-list signup. No prices or checkout |
 | `/epk` | Press kit for venues and press |
 | `/epk/print` | One-page sheet. Use the browser’s print dialog to save a PDF |
 | `/epk/biff-epk.pdf` | The same sheet, already saved as a PDF |
@@ -74,7 +75,7 @@ Bios store tokens such as `{{Subject}}` and `{{possessive}}`. The build replaces
 
 ### Placeholders
 
-If a stat, quote, show, stage plot, photo, or contact detail is not confirmed, the page shows a dashed box that starts with **PLACEHOLDER: awaiting B!FF's confirmation**. Do not invent a number, a quote, a date, or a public email to fill one. Set the field in the data file and the box goes away.
+If a stat, quote, show, photo, or contact detail is not confirmed, the page shows a dashed box that starts with **PLACEHOLDER: awaiting B!FF's confirmation**. Do not invent a number, a quote, a date, or a phone number to fill one. Set the field in the data file and the box goes away.
 
 The old kit’s Instagram view claim for Father’s Daughter is **not published**. It stays a placeholder until B!FF confirms the number and the day it was checked.
 
@@ -84,7 +85,7 @@ Press photos are the six-shot set in `src/assets/press/`. The credit “Photos b
 
 ### What never goes on the site
 
-The old EPK had a personal email address and a personal phone number. They are not in this repo. Do not add them. When B!FF chooses a **public** booking address, the contact and EPK pages currently show placeholders for it. Put that public address in the booking copy in `src/data/bios.ts` only after it is confirmed, and remove the matching placeholder from `src/pages/contact.astro` and `src/pages/epk/index.astro`.
+The public booking email is `musicbybiff@gmail.com`, linked from contact, the press kit, and the one-page PDF. The personal phone number is still unpublished. Do not add it.
 
 Confirmed socials are Instagram, TikTok, and YouTube, all `@bifferama`. Other icons on the mockup could not be read, so they are not linked.
 
@@ -158,7 +159,7 @@ EPK_URL=http://127.0.0.1:4321/epk/print npm run epk:pdf
 
 `epk:pdf` needs Chrome (`CHROME_PATH` overrides the default). Commit the new `public/epk/biff-epk.pdf` so Vercel can serve it without Chrome. Set `SITE_URL` before generating a sheet you will send to venues, or the sheet will not include the real domain.
 
-The one-sheet leads with the pitch, short bio, credits, music, rider, and booking links. Stats, quotes, dates, the stage plot, photo downloads, and any public email or phone stay off the sheet until they are confirmed. The long bio stays on `/epk`.
+The one-sheet leads with the pitch, short bio, credits, music, and booking links, including the public email. Stats, quotes, dates, and a public phone stay off the sheet. Tech rider and stage plot are omitted. The long bio stays on `/epk`.
 
 ## SEO
 
@@ -193,9 +194,9 @@ Pull requests get a preview deployment on the Vercel Hobby plan. The preview URL
 
 ## Brand notes
 
-Colors and type follow the mockup. Headings are [Lilita One](https://fonts.google.com/specimen/Lilita+One). Body text is [Montserrat](https://fonts.google.com/specimen/Montserrat). Both are self-hosted with `@fontsource` (no Google Fonts request at runtime).
+Headings are [Lilita One](https://fonts.google.com/specimen/Lilita+One). Body text is [Montserrat](https://fonts.google.com/specimen/Montserrat). Both are self-hosted with `@fontsource` (no Google Fonts request at runtime).
 
-Section gradients, top to bottom on the home page: orange hero, pink-to-gold music, blue about, green-to-purple shows, red portrait band, black EPK band, blue portrait band, black contact. The header is a solid navy bar so the white wordmark and links stay readable. The mockup repeated the header on the photo bands; this site keeps a single header so keyboard and screen-reader users are not given the same links three times.
+Color comes from the press photos: buttercup yellow, cherry red, cobalt blue, grassy green, warm paper, and bubblegum pink, with ink for text. The header is a single paper bar. Motion is CSS plus a small intersection observer, and it turns off when `prefers-reduced-motion: reduce` is set. The photographer credit appears in the footer, and once beside the EPK press photos. It is not a caption under each photo.
 
 ## Project scripts
 

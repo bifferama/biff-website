@@ -1,0 +1,74 @@
+---
+interface Props {
+  kind: "sparkle" | "star" | "heart" | "squiggle" | "cd" | "cassette" | "smiley" | "burst";
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+---
+
+<span class:list={["y2k", `y2k-${kind === "sparkle" ? "spark" : kind}`, className]} aria-hidden="true">
+  {
+    kind === "sparkle" && (
+      <svg viewBox="0 0 64 64">
+        <path fill="#ffe14a" stroke="#16120e" stroke-width="3" d="M32 4 38 26 60 32 38 38 32 60 26 38 4 32 26 26Z" />
+      </svg>
+    )
+  }
+  {
+    kind === "star" && (
+      <svg viewBox="0 0 64 64">
+        <path fill="#ff6faf" stroke="#16120e" stroke-width="3" d="m32 6 7 16 18 2-14 12 4 18-15-9-15 9 4-18L7 24l18-2z" />
+      </svg>
+    )
+  }
+  {
+    kind === "heart" && (
+      <svg viewBox="0 0 64 64">
+        <path fill="#ff6faf" stroke="#16120e" stroke-width="3" d="M32 54S8 40 8 24a12 12 0 0 1 24-6 12 12 0 0 1 24 6c0 16-24 30-24 30z" />
+      </svg>
+    )
+  }
+  {
+    kind === "squiggle" && (
+      <svg viewBox="0 0 64 64">
+        <path fill="none" stroke="#0c6772" stroke-width="6" stroke-linecap="round" d="M6 40c8-18 14 14 22-4s14 14 22-2 8-10 8-10" />
+      </svg>
+    )
+  }
+  {
+    kind === "cd" && (
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="26" fill="#63f0e4" stroke="#16120e" stroke-width="3" />
+        <circle cx="32" cy="32" r="8" fill="#fffdf8" stroke="#16120e" stroke-width="3" />
+        <path fill="none" stroke="#ff6faf" stroke-width="3" d="M32 10a22 22 0 0 1 18 10" />
+      </svg>
+    )
+  }
+  {
+    kind === "cassette" && (
+      <svg viewBox="0 0 64 64">
+        <rect x="6" y="16" width="52" height="34" rx="4" fill="#ffe14a" stroke="#16120e" stroke-width="3" />
+        <rect x="14" y="24" width="36" height="12" rx="2" fill="#fffdf8" stroke="#16120e" stroke-width="2" />
+        <circle cx="22" cy="42" r="4" fill="#16120e" />
+        <circle cx="42" cy="42" r="4" fill="#16120e" />
+      </svg>
+    )
+  }
+  {
+    kind === "smiley" && (
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="26" fill="#b6f23a" stroke="#16120e" stroke-width="3" />
+        <circle cx="23" cy="26" r="3.2" fill="#16120e" />
+        <circle cx="41" cy="26" r="3.2" fill="#16120e" />
+        <path fill="none" stroke="#16120e" stroke-width="3" stroke-linecap="round" d="M20 38c4 8 20 8 24 0" />
+      </svg>
+    )
+  }
+  {
+    kind === "burst" && (
+      <svg viewBox="0 0 64 64">
+        <path fill="#ff6faf" stroke="#16120e" stroke-width="3" d="M32 2 38 18 54 8 46 24 62 28 46 36 56 52 38 44 32 62 26 44 8 52 18 36 2 28 18 24 10 8 26 18Z" />
+      </svg>
+    )
+  }
+</span>

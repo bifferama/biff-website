@@ -1,4 +1,4 @@
-const ALLOWED_NEXT = new Set(["/", "/contact", "/epk", "/music", "/about", "/shows"]);
+const ALLOWED_NEXT = new Set(["/", "/contact", "/epk", "/music", "/about", "/shows", "/merch"]);
 
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");

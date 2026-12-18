@@ -34,15 +34,21 @@ export const aboutParagraphs = [
 
 export const signature = "B!ff";
 
+/** Pull-quote on the homepage and about page. Wording confirmed by B!FF. */
+export const artistStatement =
+  "I'm an eclectic, overthinking, lover girl in her 20's trying to be the big sister you never had.";
+
+export const heroLede = "I make bright, maximalist music with a soft heart.";
+
 /** Playful contact copy from the website mockup. */
 export const contactLines = [
   "Want to meet me in real life for some reason?",
   "Booking inquiries, press requests, weddings, baptisms, funerals — I do it all baby! Let’s chat and make it happen.",
 ];
 
-/** Direct tone for venue and press readers. No personal email or phone. */
+/** Direct tone for venue and press readers. The public email is confirmed. The phone number is not. */
 export const bookingIntro =
-  "For venues, press, and booking, use the contact form. Instagram, TikTok, and YouTube (@bifferama) are confirmed. A public booking email and phone number are not confirmed for this page.";
+  "For venues, press, and booking, use the email below or the contact form. Instagram, TikTok, and YouTube (@bifferama) are confirmed. A public phone number is not confirmed for this page.";
 
 export const shortBio = applyPronouns(shortBioTemplate);
 

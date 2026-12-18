@@ -1,4 +1,4 @@
-.sheet-body { margin: 0; background: #1464cf; }
+.sheet-body { margin: 0; background: #fbf6ea; color: #16120e; }
 
 .sheet-toolbar {
   width: min(8.5in, calc(100% - 1.5rem));
@@ -24,7 +24,7 @@
   padding: 0.32in 0.45in 0.28in;
 }
 
-.sheet-head .wordmark { font-size: 42px; margin: 0; }
+.sheet-head .wordmark { font-size: 42px; margin: 0; color: #fff; text-shadow: 3px 3px 0 #e07a74; }
 .sheet-head-grid {
   display: grid;
   grid-template-columns: 1.35in 1fr;

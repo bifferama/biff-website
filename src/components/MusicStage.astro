@@ -1,55 +1,68 @@
 ---
 import { Picture } from "astro:assets";
-import { photoById } from "../data/photos";
-import { releases } from "../data/releases";
+import Placeholder from "./Placeholder.astro";
+import Y2kMark from "./Y2kMark.astro";
+import { placeholders } from "../data/placeholders";
+import { linkLabels, releases, type ReleaseLinks } from "../data/releases";
 
 interface Props {
   level?: "h1" | "h2";
+  title?: string;
+  showPlaceholders?: boolean;
 }
-const { level = "h2" } = Astro.props;
+const { level = "h2", title = "The singles", showPlaceholders = true } = Astro.props;
 const Heading = level;
-const background = photoById("headphones");
+const labels = ["var(--sun)", "var(--aqua)", "var(--pink)", "var(--lime)"];
+const services = (Object.keys(linkLabels) as (keyof ReleaseLinks)[]).map((key) => linkLabels[key]);
 ---
 
-<section class="band band-music music-stage" id="music" aria-labelledby="music-heading">
-  <div class="music-bg" aria-hidden="true">
-    <Picture
-      src={background.image}
-      alt=""
-      formats={["avif", "webp"]}
-      fallbackFormat="jpg"
-      quality={62}
-      widths={[640, 1100, 1600]}
-      sizes="100vw"
-      loading="lazy"
-      decoding="async"
-      class="music-bg-img"
-      pictureAttributes={{ class: "music-bg-frame" }}
-    />
-  </div>
-  <div class="music-scrim" aria-hidden="true"></div>
-  <div class="wrap center">
-    <Heading id="music-heading" class="display plate">Music</Heading>
-    <p class="kicker plate">Listen now</p>
-    <div class="releases">
+<section class="shelf-section" id="music" aria-labelledby="music-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <Y2kMark kind="cassette" />
+      <Y2kMark kind="cd" />
+      <p class="kicker">Now playing</p>
+      <Heading id="music-heading" class="display">{title}</Heading>
+      <p class="section-lead">
+        Four singles on a bedroom shelf. Pull a sleeve. The disc slides out. The streaming links are still waiting on a yes.
+      </p>
+    </div>
+    <div class="shelf">
       {
-        releases.map((release) => (
-          <a class="release-link release-pop" href={`/music#${release.slug}`}>
-            <Picture
-              src={release.cover}
-              alt={release.coverAlt}
-              formats={["avif", "webp"]}
-              fallbackFormat="jpg"
-              quality={72}
-              widths={[320, 480, 720]}
-              sizes="(min-width: 1000px) 22vw, (min-width: 700px) 40vw, 80vw"
-              loading="lazy"
-              decoding="async"
-              class="cover"
-            />
-            <span class="release-title">{release.title}</span>
-            <span class="release-date">{release.dateLabel}</span>
-          </a>
+        releases.map((release, index) => (
+          <article class="sleeve reveal" style={`--d:${index * 0.08}s`}>
+            <a class="sleeve-link" href={`/music#${release.slug}`}>
+              <span class="vinyl" style={`--label:${labels[index] ?? labels[0]}`} aria-hidden="true"></span>
+              <span class="jacket">
+                <Picture
+                  src={release.cover}
+                  alt={release.coverAlt}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="jpg"
+                  quality={70}
+                  widths={[320, 480, 720]}
+                  sizes="(min-width: 1000px) 22vw, (min-width: 700px) 40vw, 86vw"
+                  loading="lazy"
+                  decoding="async"
+                  class="cover"
+                  pictureAttributes={{ class: "jacket-picture" }}
+                />
+                <span class="jcard">
+                  <span class="release-title">{release.title}</span>
+                  <span class="release-date">
+                    {release.dateLabel} · {release.type}
+                  </span>
+                </span>
+              </span>
+            </a>
+            {
+              showPlaceholders && (
+                <Placeholder
+                  detail={`${placeholders.streaming} ${services.join(", ")} for ${release.title}.`}
+                />
+              )
+            }
+          </article>
         ))
       }
     </div>

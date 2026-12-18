@@ -1,0 +1,37 @@
+---
+import closeup from "../assets/about/teal-beret-sunglasses.jpg";
+import Polaroid from "./Polaroid.astro";
+import PressShot from "./PressShot.astro";
+import { photoById, type PressPhoto } from "../data/photos";
+
+const closeupPhoto: PressPhoto = {
+  id: "closeup",
+  title: "Teal beret, tinted sunglasses",
+  file: "teal-beret-sunglasses.jpg",
+  image: closeup,
+  alt: "B!FF leaning toward the camera in a teal beret and tinted sunglasses, wearing a blue and green checkered knit top against a golden-amber backdrop.",
+};
+
+const shots = [
+  { photo: photoById("jersey"), tilt: -2.1, delay: "0s" },
+  { photo: photoById("leopard"), tilt: 1.8, delay: "0.08s" },
+  { photo: photoById("crouch"), tilt: 1.5, delay: "0.16s" },
+  { photo: closeupPhoto, tilt: -1.6, delay: "0.24s" },
+];
+---
+
+<div class="cluster">
+  {
+    shots.map((shot) => (
+      <div class="reveal" style={`--d:${shot.delay}`}>
+        <Polaroid tilt={shot.tilt}>
+          <PressShot
+            photo={shot.photo}
+            sizes="(min-width: 980px) 240px, 42vw"
+            widths={[280, 420, 640]}
+          />
+        </Polaroid>
+      </div>
+    ))
+  }
+</div>

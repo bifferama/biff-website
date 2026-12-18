@@ -1,0 +1,115 @@
+---
+import Placeholder from "./Placeholder.astro";
+import Polaroid from "./Polaroid.astro";
+import PressShot from "./PressShot.astro";
+import Y2kMark from "./Y2kMark.astro";
+import { photoById } from "../data/photos";
+import { placeholders } from "../data/placeholders";
+import { safeHttp } from "../data/releases";
+import { formatShowDate, pastShows, upcomingShows } from "../data/shows";
+
+interface Props {
+  level?: "h1" | "h2";
+  detailed?: boolean;
+  eagerPhoto?: boolean;
+}
+const { level = "h2", detailed = false, eagerPhoto = false } = Astro.props;
+const Heading = level;
+const photo = photoById("headphones");
+---
+
+<section class="gigs" id="shows" aria-labelledby="shows-heading">
+  <div class="wrap">
+    <div class="poster">
+      <Y2kMark kind="burst" />
+      <div>
+        <p class="kicker">Live · a gig poster, not a lineup</p>
+        <Heading id="shows-heading" class="display">Shows</Heading>
+        {
+          upcomingShows.length === 0 ? (
+            <>
+              <p class="stamp">Coming soon</p>
+              <p>No dates, venues, or ticket links are confirmed. Nothing below is a real show.</p>
+              <div class="ticket">
+                <div class="ticket-main">
+                  <p class="ticket-admit">Admit one</p>
+                  <p class="ticket-act">B!FF</p>
+                  <p class="ticket-meta">Date TBA · City TBA</p>
+                  <p class="ticket-note">Coming soon. Not a confirmed show.</p>
+                </div>
+                <div class="ticket-stub">
+                  <p class="ticket-act">B!FF</p>
+                  <p class="ticket-meta">TBA</p>
+                </div>
+              </div>
+              <Placeholder detail={placeholders.shows} />
+            </>
+          ) : (
+            <ul class="show-list">
+              {upcomingShows.map((show) => {
+                const href = safeHttp(show.url);
+                return (
+                  <li>
+                    <p>
+                      <time datetime={show.date}>{formatShowDate(show.date)}</time>
+                    </p>
+                    <p>
+                      <strong>{show.venue}</strong> · {show.city}
+                    </p>
+                    {show.note ? <p>{show.note}</p> : null}
+                    {href ? (
+                      <p>
+                        <a href={href}>Tickets</a>
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        }
+        {
+          detailed && (
+            <p>
+              B!FF has been on the road playing keys and backing vocals with The Band Jaren since 2024.
+              Individual dates from those shows are not listed here.
+            </p>
+          )
+        }
+        {
+          detailed && pastShows.length > 0 && (
+            <>
+              <h2 class="display display-sm">Past shows</h2>
+              <ul class="show-list">
+                {pastShows.map((show) => (
+                  <li>
+                    <p>
+                      <time datetime={show.date}>{formatShowDate(show.date)}</time>
+                    </p>
+                    <p>
+                      <strong>{show.venue}</strong> · {show.city}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        <p class="actions">
+          {detailed ? <a class="button" href="/contact">Book B!FF</a> : <a class="button" href="/shows">Show page</a>}
+          {detailed ? <a class="button button-ink" href="/epk">Press kit</a> : <a class="button button-ink" href="/contact">Book B!FF</a>}
+        </p>
+      </div>
+      <div class="poster-photo">
+        <Polaroid tilt={2}>
+          <PressShot
+            photo={photo}
+            eager={eagerPhoto}
+            sizes="(min-width: 700px) 280px, 70vw"
+            widths={[360, 560, 800]}
+          />
+        </Polaroid>
+      </div>
+    </div>
+  </div>
+</section>
