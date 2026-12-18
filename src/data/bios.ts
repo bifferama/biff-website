@@ -34,9 +34,9 @@ export const aboutParagraphs = [
 
 export const signature = "B!ff";
 
-/** Brand line for the homepage and the about pull-quote. */
+/** Pull-quote on the homepage and about page. Wording confirmed by B!FF. */
 export const artistStatement =
-  "I make bright, maximalist music with a soft heart. It isn't afraid of the dark, but it doesn't live there, and it asks the deep questions and then invites you to answer them with me.";
+  "I'm an eclectic, overthinking, lover girl in her 20's trying to be the big sister you never had.";
 
 export const heroLede = "I make bright, maximalist music with a soft heart.";
 
@@ -46,9 +46,9 @@ export const contactLines = [
   "Booking inquiries, press requests, weddings, baptisms, funerals — I do it all baby! Let’s chat and make it happen.",
 ];
 
-/** Direct tone for venue and press readers. No personal email or phone. */
+/** Direct tone for venue and press readers. The public email is confirmed. The phone number is not. */
 export const bookingIntro =
-  "For venues, press, and booking, use the contact form. Instagram, TikTok, and YouTube (@bifferama) are confirmed. A public booking email and phone number are not confirmed for this page.";
+  "For venues, press, and booking, use the email below or the contact form. Instagram, TikTok, and YouTube (@bifferama) are confirmed. A public phone number is not confirmed for this page.";
 
 export const shortBio = applyPronouns(shortBioTemplate);
 

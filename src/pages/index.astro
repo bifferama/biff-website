@@ -14,7 +14,7 @@ import Base from "../layouts/Base.astro";
 import { aboutParagraphs, artistStatement, contactLines, heroLede, signature } from "../data/bios";
 import { photoById } from "../data/photos";
 import { placeholders } from "../data/placeholders";
-import { pages } from "../data/site";
+import { pages, publicEmail } from "../data/site";
 
 const hero = photoById("beret");
 const heroPreload = await getImage({
@@ -100,6 +100,9 @@ const heroPreload = await getImage({
       <div>
         <h2 id="contact-heading" class="display">Contact</h2>
         {contactLines.map((line) => <p>{line}</p>)}
+        <p>
+          <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
+        </p>
         <p class="kicker">Let’s stay connected</p>
         <SocialLinks showHandle />
         <Placeholder detail={placeholders.moreSocials} />

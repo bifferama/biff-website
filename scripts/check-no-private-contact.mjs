@@ -3,7 +3,6 @@ import path from "node:path";
 
 const roots = ["src", "public", "README.md", "dist"];
 const bannedEverywhere = [
-  /musicbybiff/i,
   /485[-.\s]?0032/,
   /\(909\)\s*485/,
   /909[-.\s]?485[-.\s]?0032/,

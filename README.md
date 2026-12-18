@@ -75,7 +75,7 @@ Bios store tokens such as `{{Subject}}` and `{{possessive}}`. The build replaces
 
 ### Placeholders
 
-If a stat, quote, show, stage plot, photo, or contact detail is not confirmed, the page shows a dashed box that starts with **PLACEHOLDER: awaiting B!FF's confirmation**. Do not invent a number, a quote, a date, or a public email to fill one. Set the field in the data file and the box goes away.
+If a stat, quote, show, photo, or contact detail is not confirmed, the page shows a dashed box that starts with **PLACEHOLDER: awaiting B!FF's confirmation**. Do not invent a number, a quote, a date, or a phone number to fill one. Set the field in the data file and the box goes away.
 
 The old kit’s Instagram view claim for Father’s Daughter is **not published**. It stays a placeholder until B!FF confirms the number and the day it was checked.
 
@@ -85,7 +85,7 @@ Press photos are the six-shot set in `src/assets/press/`. The credit “Photos b
 
 ### What never goes on the site
 
-The old EPK had a personal email address and a personal phone number. They are not in this repo. Do not add them. When B!FF chooses a **public** booking address, the contact and EPK pages currently show placeholders for it. Put that public address in the booking copy in `src/data/bios.ts` only after it is confirmed, and remove the matching placeholder from `src/pages/contact.astro` and `src/pages/epk/index.astro`.
+The public booking email is `musicbybiff@gmail.com`, linked from contact, the press kit, and the one-page PDF. The personal phone number is still unpublished. Do not add it.
 
 Confirmed socials are Instagram, TikTok, and YouTube, all `@bifferama`. Other icons on the mockup could not be read, so they are not linked.
 
@@ -159,7 +159,7 @@ EPK_URL=http://127.0.0.1:4321/epk/print npm run epk:pdf
 
 `epk:pdf` needs Chrome (`CHROME_PATH` overrides the default). Commit the new `public/epk/biff-epk.pdf` so Vercel can serve it without Chrome. Set `SITE_URL` before generating a sheet you will send to venues, or the sheet will not include the real domain.
 
-The one-sheet leads with the pitch, short bio, credits, music, rider, and booking links. Stats, quotes, dates, the stage plot, photo downloads, and any public email or phone stay off the sheet until they are confirmed. The long bio stays on `/epk`.
+The one-sheet leads with the pitch, short bio, credits, music, and booking links, including the public email. Stats, quotes, dates, and a public phone stay off the sheet. Tech rider and stage plot are omitted. The long bio stays on `/epk`.
 
 ## SEO
 

@@ -6,7 +6,7 @@ import SocialLinks from "../components/SocialLinks.astro";
 import Base from "../layouts/Base.astro";
 import { bookingIntro, contactLines } from "../data/bios";
 import { placeholders } from "../data/placeholders";
-import { pages } from "../data/site";
+import { pages, publicEmail } from "../data/site";
 ---
 
 <Base title={pages.contact.title} description={pages.contact.description} pathname="/contact">
@@ -16,7 +16,9 @@ import { pages } from "../data/site";
         <h1 class="display">Contact</h1>
         {contactLines.map((line) => <p>{line}</p>)}
         <p>{bookingIntro}</p>
-        <Placeholder detail={placeholders.bookingEmail} />
+        <p>
+          <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
+        </p>
         <Placeholder detail={placeholders.bookingPhone} />
         <p class="kicker">Let’s stay connected</p>
         <SocialLinks showHandle />

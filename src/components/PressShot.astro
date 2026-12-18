@@ -20,7 +20,7 @@ const {
 } = Astro.props;
 ---
 
-<figure class:list={["photo", variant === "hero" && "photo-hero"]}>
+<figure class:list={["photo", variant === "hero" && "photo-hero", photo.id === "closeup" && "photo-closeup"]}>
   <Picture
     src={photo.image}
     alt={photo.alt}

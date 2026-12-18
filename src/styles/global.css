@@ -4,16 +4,18 @@
   --paper: #fbf6ea;
   --paper-2: #f3ead6;
   --cream: #fffdf8;
-  --yellow: #ffc93c;
-  --cherry: #c8102e;
-  --cobalt: #1e40af;
-  --pink: #ff7eb3;
-  --green: #1f8a3e;
-  --sticker-green: #c6f27a;
+  --yellow: #63f0e4;
+  --cherry: #c2186a;
+  --cobalt: #0c6772;
+  --pink: #ff6faf;
+  --green: #0c6772;
+  --sticker-green: #63f0e4;
+  --aqua: #63f0e4;
+  --pink-soft: #ffc2df;
   --white: #fffdf8;
   --font-display: "Lilita One", "Arial Black", Impact, sans-serif;
   --font-body: Montserrat, "Segoe UI", sans-serif;
-  --header-h: 4.35rem;
+  --header-h: 5.15rem;
   --wrap: 1120px;
   --stamp: 4px 4px 0 var(--ink);
   color-scheme: light;
@@ -155,6 +157,15 @@ h1.wordmark { margin: 0; }
   border-bottom: 3px solid var(--ink);
 }
 
+.site-header::after,
+.checker {
+  content: "";
+  display: block;
+  height: 12px;
+  background: conic-gradient(var(--cobalt) 90deg, var(--pink) 0 180deg, var(--cobalt) 0 270deg, var(--pink) 0);
+  background-size: 12px 12px;
+}
+
 .header-bar {
   width: min(var(--wrap), calc(100% - 1.5rem));
   margin-inline: auto;
@@ -201,8 +212,8 @@ h1.wordmark { margin: 0; }
 .hero {
   position: relative;
   background:
-    radial-gradient(circle at 8% 12%, rgba(255, 201, 60, 0.85), transparent 22rem),
-    radial-gradient(circle at 96% 0%, rgba(255, 126, 179, 0.45), transparent 18rem),
+    radial-gradient(circle at 8% 12%, rgba(99, 240, 228, 0.9), transparent 22rem),
+    radial-gradient(circle at 96% 0%, rgba(255, 111, 175, 0.62), transparent 18rem),
     var(--paper);
 }
 
@@ -318,8 +329,28 @@ h1.wordmark { margin: 0; }
   width: 4.6rem;
   height: 1.25rem;
   transform: translateX(-50%) rotate(-3deg);
-  background: rgba(255, 201, 60, 0.78);
+  background-color: #f0c36a;
+  background-image:
+    radial-gradient(ellipse 8px 4px at 18% 50%, #1c140e 42%, transparent 44%),
+    radial-gradient(ellipse 6px 4px at 52% 42%, #2a1c12 42%, transparent 44%),
+    radial-gradient(ellipse 5px 3px at 80% 58%, #1c140e 42%, transparent 44%);
   box-shadow: 0 1px 0 rgba(22, 18, 14, 0.18);
+  pointer-events: none;
+}
+
+.polaroid::after {
+  content: "";
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.28rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background-color: #f0c36a;
+  background-image:
+    radial-gradient(circle at 32% 38%, #1c140e 0 2px, transparent 2.4px),
+    radial-gradient(circle at 68% 62%, #1c140e 0 2.2px, transparent 2.6px);
   pointer-events: none;
 }
 
@@ -457,13 +488,23 @@ h1.wordmark { margin: 0; }
 .sleeve .placeholder { font-size: 0.82rem; line-height: 1.45; }
 
 .spread {
-  background-color: var(--cream);
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent 31px,
-    rgba(30, 64, 175, 0.09) 32px
-  );
+  background-color: #fff4f8;
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(12, 103, 114, 0.12) 32px
+    );
   border-block: 3px solid var(--ink);
+  box-shadow: inset 0 12px 0 0 transparent;
+}
+
+.spread::before {
+  content: "";
+  display: block;
+  height: 12px;
+  background: conic-gradient(var(--pink) 90deg, var(--aqua) 0 180deg, var(--pink) 0 270deg, var(--aqua) 0);
+  background-size: 12px 12px;
 }
 
 .spread-grid,
@@ -508,12 +549,25 @@ h1.wordmark { margin: 0; }
   gap: 1.1rem;
   align-items: center;
   background:
-    radial-gradient(rgba(22, 18, 14, 0.14) 1px, transparent 1.15px) 0 0 / 10px 10px,
-    var(--yellow);
+    radial-gradient(rgba(22, 18, 14, 0.16) 1px, transparent 1.15px) 0 0 / 10px 10px,
+    var(--aqua);
   color: var(--ink);
   border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
-  padding: 1.15rem;
+  box-shadow: 8px 8px 0 var(--pink-deep, var(--cherry));
+  padding: 1.35rem 1.15rem 1.15rem;
+  position: relative;
+}
+
+.poster::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  background: conic-gradient(var(--cobalt) 90deg, var(--pink) 0 180deg, var(--cobalt) 0 270deg, var(--pink) 0);
+  background-size: 12px 12px;
+  pointer-events: none;
 }
 
 .poster-photo { max-width: 280px; margin-inline: auto; width: 100%; }
@@ -583,16 +637,17 @@ h1.wordmark { margin: 0; }
 .on-cobalt h2,
 .on-cobalt p { color: var(--cream); }
 
-.on-cobalt a:not(.button) { color: var(--yellow); }
+.on-cobalt a:not(.button) { color: var(--cream); }
 
 .on-cobalt .social.icon,
 .on-cobalt .placeholder,
 .on-cobalt .placeholder p { color: var(--ink); }
 
 .mailer {
-  background: var(--yellow);
+  background: var(--pink-soft);
   color: var(--ink);
-  border-top: 3px solid var(--ink);
+  border-top: 12px solid transparent;
+  border-image: conic-gradient(var(--cobalt) 90deg, var(--pink) 0 180deg, var(--cobalt) 0 270deg, var(--pink) 0) 12;
   padding: 2.6rem 0;
 }
 
@@ -621,12 +676,13 @@ h1.wordmark { margin: 0; }
   display: grid;
   gap: 0.9rem;
   background:
-    linear-gradient(transparent 0, transparent calc(100% - 1px), rgba(22, 18, 14, 0.16) 100%) 0 0 / 100% 26px,
-    linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), rgba(22, 18, 14, 0.16) 100%) 0 0 / 26px 100%,
+    linear-gradient(transparent 0, transparent calc(100% - 1px), rgba(12, 103, 114, 0.2) 100%) 0 0 / 100% 26px,
+    linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), rgba(255, 111, 175, 0.45) 100%) 0 0 / 26px 100%,
     #fff;
-  border: 3px solid var(--ink);
+  border: 12px solid var(--ink);
+  border-image: conic-gradient(var(--cobalt) 90deg, var(--pink) 0 180deg, var(--cobalt) 0 270deg, var(--pink) 0) 12;
   padding: 0.9rem;
-  box-shadow: 6px 6px 0 var(--pink);
+  box-shadow: 6px 6px 0 var(--cobalt);
 }
 
 .merch-card {
@@ -955,6 +1011,8 @@ h1.wordmark { margin: 0; }
 
 .photo-grid .press-img { border: 0; }
 
+.photo-closeup .press-img { object-position: center 18%; }
+
 .photo-caption { margin-top: 0.45rem; }
 
 .credit,
@@ -997,7 +1055,8 @@ blockquote footer { font-weight: 800; margin-bottom: 0.7rem; }
 .site-footer {
   background: var(--ink);
   color: var(--paper);
-  border-top: 6px solid var(--yellow);
+  border-top: 12px solid transparent;
+  border-image: conic-gradient(var(--aqua) 90deg, var(--pink) 0 180deg, var(--aqua) 0 270deg, var(--pink) 0) 12;
   padding: 2rem 0 2.4rem;
 }
 
