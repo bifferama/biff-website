@@ -3,6 +3,9 @@ import "@fontsource/lilita-one/latin-400.css";
 import "@fontsource/montserrat/latin-400.css";
 import "@fontsource/montserrat/latin-700.css";
 import "@fontsource/montserrat/latin-800.css";
+import lilitaFont from "@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2?url";
+import montserratFont from "@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url";
+import montserratBold from "@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -77,6 +80,9 @@ const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content="B!FF laughing in headphones against a yellow backdrop." />
+    <link rel="preload" href={lilitaFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratBold} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="apple-mobile-web-app-title" content={artistName} />
     <slot name="head" />
